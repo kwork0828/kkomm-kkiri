@@ -29,6 +29,7 @@ git pull            # 이미 받아둔 경우 최신으로 맞추기
 | `academy-data.js`, `academy.js`, `academy.css`, `academy-videos.js` | 강의 원고 데이터, 검색·진도, 강의별 유튜브 ID |
 | `assessment.html`, `assessment.js` | 12문항 AI 활용 수준진단 |
 | `notices.html` | 공지사항(정적) |
+| `refund.html` | 결제·환불 규정 |
 | `challenge.html`, `app.js`, `data.js`, `game.js`, `chase.js`, `keys.js`, `style.css` | 기존 그린 AI 7일 챌린지(옛 `/#/day/N` 주소 호환) |
 | `docs/` | 커리큘럼 벤치마킹, 촬영 가이드, 운영 가이드 |
 
@@ -36,6 +37,7 @@ git pull            # 이미 받아둔 경우 최신으로 맞추기
 
 - **유튜브 영상 연결**: `academy-videos.js`에 `'free-1': '영상ID11자리'` 형식으로 추가
 - **공지 올리기**: `notices.html`의 `<article class="panel">` 블록을 복사해 위에 추가
-- **유료 모집 열기**: `brand-config.js`의 `checkoutUrl`과 `courseFacts`를 함께 입력(일정·수강료·환불 조건이 있는 판매 페이지)
+- **유료 결제**: 페이앱 결제링크(`https://www.payapp.kr/L/z4ppSC`)가 `index.html`·`paid-course.html`에 들어 있습니다. 가격·링크 변경 시 `refund.html`·`notices.html`도 함께 수정
+- **환불규정**: `refund.html`
 
 진도는 로그인 없이 브라우저 `localStorage`(`dream-academy-v1`, 옛 챌린지는 `green-ai-7day-v1`)에 저장되므로 기기·도메인 간에 옮겨지지 않습니다.
