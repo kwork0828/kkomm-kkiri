@@ -41,3 +41,10 @@ git pull            # 이미 받아둔 경우 최신으로 맞추기
 - **환불규정**: `refund.html`
 
 진도는 로그인 없이 브라우저 `localStorage`(`dream-academy-v1`, 옛 챌린지는 `green-ai-7day-v1`)에 저장되므로 기기·도메인 간에 옮겨지지 않습니다.
+
+## 링크 페이지 · 앱 설치 · 공유 미리보기 (빌더 마리아에서 가져온 기능)
+
+- **링크 페이지** `links.html` → 주소 `https://kkoomkiri.com/links`. 인스타·유튜브·틱톡·스레드 프로필과 명함 QR에는 이 주소 하나만 넣으면 됩니다. 버튼을 추가하려면 `<li><a class="lk-row" ...>` 한 줄을 복사해 고치세요. `class="lk-row primary"`는 초록 강조 버튼입니다.
+- **앱처럼 설치(PWA)** `manifest.webmanifest`, `sw.js`, `pwa.js`, `icons/`. 아무 페이지 주소 뒤에 `?install=1`을 붙이거나 `data-kk-install` 속성이 있는 버튼을 누르면 기기에 맞는 설치 안내 창이 뜹니다(안드로이드·PC 바로 설치, 아이폰 홈 화면 추가 안내, 카톡 안 브라우저는 외부 브라우저 안내). `sw.js`는 항상 최신 파일을 먼저 받고 인터넷이 끊겼을 때만 저장본을 보여 주며 `/api/`는 건드리지 않습니다.
+- **공유 미리보기·검색** `og.png`(카톡·SNS 미리보기 이미지), `sitemap.xml`, `robots.txt`. 각 HTML의 `<!-- kk-meta -->` 묶음에 설명·공유 이미지·설치 태그가 들어 있습니다.
+- **새 페이지에 태그 넣기**: `tools/add-head-meta.mjs`의 `pages` 목록에 파일을 추가하고 `node tools/add-head-meta.mjs` 실행(이미 넣은 파일은 건너뜀).

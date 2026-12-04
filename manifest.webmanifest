@@ -1,0 +1,21 @@
+{
+  "name": "꿈끼리AI | 함께 배우는 실무 AI",
+  "short_name": "꿈끼리AI",
+  "description": "AI 로 꿈을 꾸고 이루는 사람들끼리, 꿈끼리 AI 입니다. 무료 30일 챌린지와 업무자동화 실전반.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f1",
+  "theme_color": "#112923",
+  "lang": "ko",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "무료 30일 챌린지", "url": "/free-course.html" },
+    { "name": "내 강의", "url": "/classroom.html" },
+    { "name": "수준진단", "url": "/assessment.html" }
+  ]
+}
