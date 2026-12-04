@@ -1,151 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>그린 AI 챌린지</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css">
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꿈끼리AI | 무료 AI 실습과 업무자동화 교육</title>
+<meta name="description" content="AI 로 꿈을 꾸고 이루는 사람들끼리, 꿈끼리 AI 입니다. 무료 실습과 업무자동화 정규과정을 만나보세요.">
+<meta name="theme-color" content="#f7f7f1"><meta property="og:title" content="꿈끼리AI | 무료 AI 실습과 업무자동화 교육"><meta property="og:description" content="AI 로 꿈을 꾸고 이루는 사람들끼리, 꿈끼리 AI 입니다."><meta property="og:type" content="website">
+<link rel="icon" href="dream-mark.svg" type="image/svg+xml">
+<script>if (location.hash.startsWith('#/')) location.replace('challenge.html' + location.search + location.hash);</script>
+<link rel="stylesheet" href="dream.css"><script src="brand-config.js" defer></script><script src="dream.js" defer></script>
+<link rel="stylesheet" href="academy.css"></head>
 <body>
-<header><div class="hd">
-  <div class="logo" onclick="location.hash='#/'">그린 AI <small>1주 AI 챌린지</small></div>
-  <nav>
-    <a onclick="location.hash='#/'">1주 챌린지</a>
-    <a onclick="location.hash='#/about'">소개</a>
-    <a onclick="location.hash='#/me'">내 진도</a>
-  </nav>
-</div></header>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header pinned-header"><nav class="pinned-nav academy-nav" aria-label="주 메뉴"><a href="free-course.html">무료 강의</a><a href="paid-course.html">유료 과정</a><a href="classroom.html">내 강의</a><a href="assessment.html">수준진단</a><a href="#about">강사 소개</a><a href="#business">문의하기</a></nav></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid">
+<div><p class="eyebrow hero-label"><span class="signal"></span> 함께 배우는 실무 AI</p><h1 id="hero-title">꿈끼리<span>AI</span></h1><p class="brand-intro">AI 로 꿈을 꾸고 이루는 사람들끼리, <span>꿈끼리 AI 입니다.</span></p><p class="hero-desc">하루 한 미션으로 AI를 익히고, 내 업무에 바로 쓸 결과물을 만들어 보세요.</p><div class="actions"><a class="btn primary" href="#free">무료 실습 시작 <span aria-hidden="true">↘</span></a><a class="btn ghost" href="paid-course.html">유료 과정 보기 <span aria-hidden="true">→</span></a></div>
+<p class="hero-note">무료 실습은 가입·결제 없이 바로 열 수 있습니다.</p></div>
+<div class="workflow" aria-label="회의 메모를 실행 목록으로 바꾸는 예시">
+<div class="work-head"><span><i></i> 실습 예시</span><span>회의록 실습</span></div>
+<div class="work-in"><span class="tiny">01 &nbsp; 입력</span><strong>정리되지 않은 회의 메모</strong><p>기획팀에서 자료를 모으고, 다음 회의 날짜는 미정…</p></div>
+<div class="work-arrow" aria-hidden="true">↓ <span>정리 기준 적용 · 원문 확인</span></div>
+<div class="work-out"><span class="tiny">02 &nbsp; 결과</span><strong>확인하고 바로 쓸 실행 목록</strong><div>자료 취합 <span>담당: 기획팀</span></div><div>다음 회의 일정 조율 <span>기한: 확인 필요</span></div></div>
+</div></div></section>
 
-<!-- ================= 챌린지 (메인) ================= -->
-<div class="view" id="v-days"><div class="dw">
-  <div class="banner" id="banner"></div>
-  <div class="cbar"><i id="cbarFill"></i></div>
-  <div class="cmsg"><b id="cmsg"></b><b id="ccount"></b></div>
-  <h1 class="dh1">그린 AI 1주 챌린지</h1>
-  <p class="dsub" id="dsub"></p>
-  <div id="weeks"></div>
-</div></div>
-
-<!-- ================= 메인 ================= -->
-<div class="view" id="v-about">
-  <section class="hero">
-    <div class="phone">
-      <div class="bubble">이 고객 메일, 우리 회사 보고 양식으로 정리해 줘.</div>
-      <div class="cap">DAY 4 실습 · AI가 만든 보고서</div>
-      <div class="report">
-        <b class="t">📄 고객 문의 접수 보고</b>
-        <table>
-          <tr><td>고객사</td><td>가상모터스부품 (브레이크 패드)</td></tr>
-          <tr><td>문의 유형</td><td>샘플 요청 · 기술 문의</td></tr>
-          <tr><td>대상 제품</td><td>내열 페놀수지 5kg</td></tr>
-          <tr><td>요구 조건</td><td>300℃↑ 중량감소 최소, 빠른 경화</td></tr>
-          <tr><td>회신 기한</td><td>2주 이내</td></tr>
-        </table>
-        <div class="need">[확인 필요] 샘플 단가 · REACH 자료 범위</div>
-      </div>
-    </div>
-  </section>
-
-  <div class="col intro">
-    <div class="crumb"><span class="site-name"></span> › 업무 입문</div>
-    <h1>AI, 어디에 쓸지 막막하다면<br>내 업무 8개부터 바꿔 보세요.</h1>
-    <div class="chips"><span class="chip">사내 교육</span><span class="chip">하루 15~35분</span><span class="chip">비전공자용</span></div>
-    <p class="lead">맞춤 지침부터 보고서 변환기, 검증된 리서치, PPT 제작실까지.<br>그대로 따라 하고, 내 업무 결과물로 남깁니다.</p>
-    <div class="quote">"질문을 잘하는 사람이 AI를 잘 씁니다" · <b class="author"></b> <span class="author-role"></span></div>
-    <div class="steps3">
-      <div class="s3"><i>1</i><b>DAY 1~7</b>수업 실습 다시 보기</div>
-      <div class="s3"><i>2</i><b>인증키</b>강사에게 받기</div>
-      <div class="s3"><i>3</i><b>DAY 8~</b>심화 실습 열기</div>
-    </div>
-  </div>
-
-  <section class="sec">
-    <div class="col">
-      <div class="kicker">배우는 방식 <i>1</i></div>
-      <h2>듣기만 하는 교육 말고,<br><em>내 업무에 바로 쓸 결과물 8개.</em></h2>
-      <div class="dots" id="dots"></div>
-      <p class="note">지침 · 보고서 · 검증표 · 슬라이드까지.<br>초록 테두리의 DAY 1~7은 수업에서 함께 한 실습이라 바로 열립니다.</p>
-    </div>
-  </section>
-
-  <section class="sec grid">
-    <div class="col">
-      <div class="kicker">계속하게 만드는 장치 <i>2</i></div>
-      <h2>미루면 병거가 한 칸.<br><em>실습하면 홍해가 한 칸.</em></h2>
-      <div class="game">
-        <div class="q" id="gq"></div>
-        <div class="track" id="track"></div>
-        <div class="btns">
-          <button class="btn go" onclick="Demo.move(1)">🚶 실습 끝내기</button>
-          <button class="btn late" onclick="Demo.move(-1)">😴 하루 미루기</button>
-        </div>
-        <div class="status" id="gs"></div>
-      </div>
-      <p class="note">두 버튼으로 체험해 보세요. (체험용 — 내 진도에는 영향 없음)<br>실제 진도에서는 실습 없이 지나간 날마다 애굽 병거가 한 칸 다가옵니다.</p>
-    </div>
-  </section>
-
-
-  <section class="sec grid">
-    <div class="col">
-      <div class="kicker">실습으로 넓히는 활용 범위</div>
-      <h2>나를 소개하는 지침 한 장에서 시작해<br><em>보고서·리서치·발표자료까지.</em></h2>
-      <div class="weeks">
-        <div class="wk"><b>1주 · 내 업무 AI 비서 만들기</b><div class="tags"><span>맞춤 지침</span><span>프롬프트 뼈대</span><span>양식 지침</span><span>메일→보고서</span><span>출처 검증</span><span>심층 리서치</span><span>PPT 제작실</span></div></div>
-        <div class="wk soon"><b>2주 · 파일과 데이터 다루기 (준비 중)</b><div class="tags"><span>엑셀 분석</span><span>회의록 요약</span><span>번역·현지화</span></div></div>
-        <div class="wk soon"><b>3주 · 반복 업무 맡기기 (준비 중)</b><div class="tags"><span>메일 초안</span><span>주간보고 자동화</span><span>사내 FAQ 봇</span></div></div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="sec grid">
-    <div class="col two">
-      <div class="course main"><b class="site-name"></b><p>수업에서 함께 한 DAY 1~7은<br>언제든 다시 볼 수 있어요.</p></div>
-      <div class="course"><b>심화 과정 (준비 중)</b><p>1주차 수료자를 위한<br>부서별 실전 과정.</p></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="col">
-      <h2>시작 전, 자주 묻는 질문</h2>
-      <details><summary>실습은 언제 열리나요?</summary><p>수업에서 함께 한 DAY 1~7은 바로 열립니다. DAY 8과 이후 과정은 강사에게 받은 개인 인증키를 넣으면 열려요. 순서대로 하지 않아도 괜찮아요.</p></details>
-      <details><summary>1주차를 끝내면 무엇을 받나요?</summary><p>🎓 수료 배지와 함께, 직접 만든 결과물(맞춤 지침·보고서·검증표·슬라이드)이 남습니다.</p></details>
-      <details><summary>하루 빠지면 어떻게 되나요?</summary><p>애굽 병거가 한 칸 다가올 뿐, 실패가 아니에요. 실습 하나만 끝내면 다시 앞서갑니다.</p></details>
-      <details><summary>유료 ChatGPT가 있어야 하나요?</summary><p>무료 계정으로 대부분 따라 할 수 있어요. 심층 리서치·파일 생성은 횟수가 제한될 수 있어 대체 방법을 함께 안내합니다.</p></details>
-      <details><summary>회사 자료를 넣어도 되나요?</summary><p>고객사명·단가·연락처는 지우거나 가짜 값으로 바꾼 뒤 사용하세요. 회사 AI 사용 규정을 먼저 확인합니다.</p></details>
-      <details><summary>진도는 어디에 저장되나요?</summary><p>지금은 사용 중인 브라우저에 저장됩니다. 다른 PC나 브라우저에서는 처음부터 보입니다.</p></details>
-    </div>
-  </section>
-
-  <footer><span class="site-name"></span> · 만든 사람 <span class="author"></span> · 실습 프롬프트는 업무 환경에 맞게 고쳐 쓰세요</footer>
-</div>
-
-<!-- ================= 내 진도 ================= -->
-<div class="view" id="v-me"><section class="sec">
-  <div class="col">
-    <div class="kicker">내 진도</div>
-    <h2>끝낸 실습은 쌓이고,<br><em>다음 배지는 가까워지고.</em></h2>
-    <div class="pcard" id="pcard"></div>
-    <p class="note">진도는 이 브라우저에 저장됩니다. <button class="reset" onclick="App.reset()">진도 초기화</button></p>
-  </div>
-</section></div>
-
-<!-- ================= DAY 상세 ================= -->
-<div class="view" id="v-day"><div class="col dwrap" id="dayBody"></div></div>
-
-<!-- 하단 고정 CTA -->
-<div class="cta">
-  <p id="ctaText"></p>
-  <div class="in"><button class="dark" id="ctaL"></button><button class="main" id="ctaR"></button></div>
-</div>
-<div class="toast" id="toast"></div>
-
-<script src="game.js"></script>
-<script src="data.js"></script>
-<script src="keys.js"></script>
-<script src="chase.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<section class="wrap content-section course-choices" aria-labelledby="learn-title"><p class="eyebrow green">꿈끼리AI 강의</p><h2 id="learn-title">무료로 시작하고, 내 업무에 적용해 보세요</h2><p class="section-intro">예제로 한 번 만들어 보는 무료 실습과, 내 업무 양식으로 발전시키는 유료 정규과정입니다.</p><div class="paired-courses">
+<article id="free" class="panel choice-card choice-free challenge-promo" aria-labelledby="free-title"><div class="challenge-art"><div class="art-label"><span><i></i> GREEN AI CHALLENGE</span><span>DAY 01–30</span></div><div class="art-body"><div class="art-title" aria-hidden="true"><b>30</b><span>DAYS</span></div><div class="art-missions"><span><i>01</i> AI 맞춤 지침</span><span><i>05</i> 고객 메일 → 보고서</span><span><i>07</i> 시장조사 보고서</span></div></div><div class="art-track" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>30</span></div></div><div class="choice-content" id="starter"><p class="section-label"><span>01</span> 무료 실습</p><h3 id="free-title">그린 AI 30일 챌린지</h3><p class="challenge-pitch">30일 동안 짧은 미션을 따라가며 AI 맞춤 지침, 업무 보고서, 출처 검증표까지 직접 만들어 보세요.</p><div class="choice-price"><span id="challenge-progress">15~30분 실습 · 가입 없이 바로 시작</span><strong>0원</strong></div><div class="choice-actions"><a class="btn dark" id="challenge-link" href="free-course.html">30일 챌린지 시작하기 <span aria-hidden="true">→</span></a></div></div></article>
+<article id="course" class="panel choice-card choice-paid" aria-labelledby="course-title"><div class="choice-visual" aria-hidden="true"><span class="visual-kicker">완성 결과물 · 내 업무용 작업 흐름</span><div class="visual-flow"><b>프롬프트</b><span>+</span><b>출력 양식</b><span>+</span><b>검토 기준</b></div></div><div class="choice-content"><p class="section-label"><span>02</span> 유료 정규과정</p><h3 id="course-title">AI 업무자동화 실전반</h3><p>회의록·문의 답변·주간보고 중 하나를 골라, 내 업무에 맞는 양식과 검토 기준을 만들고 다른 자료에도 반복해서 써 봅니다.</p><div class="choice-price"><span>일정·수강료 확정 후 안내</span><span class="tag" id="course-state">모집 준비 중</span></div><div class="choice-actions"><a class="btn primary" id="course-cta" href="paid-course.html">12강 커리큘럼 보기 <span aria-hidden="true">→</span></a></div><p class="small" id="course-note">아직 대기 접수나 결제를 받지 않습니다.</p><div class="choice-extra"><details><summary>커리큘럼·수강 대상 보기</summary><div class="choice-modules"><div class="module"><span>01</span><div><h3>반복 업무 하나 고르기</h3><p>회의록·문의 답변·주간보고 중 하나를 골라 입력 자료와 원하는 결과를 정의합니다.</p></div></div><div class="module"><span>02</span><div><h3>다시 쓸 수 있게 만들기</h3><p>프롬프트와 출력 양식을 만들고, 다른 예시를 넣어 결과가 일관적인지 테스트합니다.</p></div></div><div class="module"><span>03</span><div><h3>사람이 확인할 기준 세우기</h3><p>누락과 오류를 체크하고, 다른 팀원도 반복해서 쓸 수 있게 작업 흐름을 정리합니다.</p></div></div></div><dl><dt>추천 대상</dt><dd>AI로 초안은 만들지만 매번 고쳐 쓰는 실무자</dd><dt>실습 준비</dt><dd>사용 중인 생성형 AI, 기밀 정보 없는 예시 자료</dd><dt>일정·수강료</dt><dd id="course-facts">확정 후 공개</dd></dl></details></div></div></article>
+</div></section><aside class="wrap site-quicklinks" aria-label="학습과 운영 소식"><a href="notices.html"><b>공지사항</b><span>개강·모집 소식 →</span></a><a href="assessment.html"><b>AI 활용 검사</b><span>12문항 자가진단 →</span></a></aside>
+<section id="about" class="profile-zone" aria-labelledby="about-title"><div class="wrap content-section"><p class="section-label"><span>03</span> 강사 소개</p><h2 id="about-title">꿈끼리AI 수업을 이끄는 사람</h2><article class="teacher-card"><div class="teacher-bio"><img src="hwang-profile.png" width="282" height="314" alt="황준식 강사" loading="lazy" decoding="async"><div><p class="teacher-org">한국미래교육연구소 대표</p><h3>황준식 <span>강사</span></h3><p class="specialty">AI 교육 · 업무자동화</p><p class="bio-copy">기업의 AI 교육을 운영하고 학교 현장에서 AI를 가르쳐 왔습니다. 수업에서는 직접 예제를 만들고, 결과가 원문과 맞는지 확인하고, 내 업무에 다시 쓰는 방법까지 연습합니다.</p><div class="quick-contact" aria-label="강사 연락처 및 프로필"><a class="btn dark" id="profile-link" href="https://link.inpock.co.kr/kkoomkiri" target="_blank" rel="noopener noreferrer">인포크 프로필 <span aria-hidden="true">↗</span><span class="sr-only"> (새 창)</span></a><a class="contact-action" href="tel:+821079263160"><span>전화</span> 010-7926-3160</a><a class="contact-action" href="mailto:lovesj1978@naver.com"><span>이메일</span> lovesj1978@naver.com</a></div></div></div><div class="teacher-details"><section id="experience"><h4>주요 경력</h4><ul><li>삼성계열사 AI/SW 교육 아카데미 교육 컨설턴트 (전)</li><li>신세계아이앤씨 교육팀 AI/SW 교육운영·영업 (전)</li><li>엘리스 그룹 AI 강사 · 전국 중·고교</li><li>멀티캠퍼스 AI 자격 스터디 운영</li><li>AI 중소기업훈련코치 (부산벤처기업협회)</li><li>와이즈교육 부산 남구·동김해 교육강사</li></ul></section><section id="lectures"><h4>강연·교육 이력</h4><ul><li>기업·대학·공공기관 AI 강연</li><li>거제시·통영시 가족센터 「AI의 실무」 특강</li><li>부산과학기술대학교 외래교수</li><li>전국 중·고교 해커톤 멘토·심사위원</li><li>(주)데이터드리븐 챗봇 생성형 데이터처리 업무</li></ul></section><section id="certificates"><h4>주요 자격</h4><ul class="qualifications"><li>Gemini Educator <small>Google</small></li><li>AICE GEN / BASIC / FUTURE 1급 <small>KT·한국경제신문</small></li><li>AI Agent Builder <small>Make 플랫폼 · Credly</small></li><li>SQLD <small>한국데이터산업진흥원</small></li><li>프롬프트엔지니어 <small>AI융합교육협회</small></li></ul></section></div><div class="teacher-foot"><div id="workshops"><b>출강 주제</b><p>생성형 AI 업무 활용 · AI 업무자동화 · 바이브코딩과 AI 콘텐츠 제작</p></div></div></article></div></section>
+<section id="business" class="wrap business" aria-labelledby="business-title"><div class="business-inner"><div><p class="eyebrow green">기업·기관 출강</p><h2 id="business-title">팀에서 바로 쓸 AI 실습이 필요하다면</h2><p>생성형 AI 입문부터 팀 업무자동화 워크숍까지. 대상, 인원, 희망 시기와 실습하고 싶은 업무를 알려주세요.</p><div class="quick-contact"><a class="contact-action" href="tel:+821079263160">전화 010-7926-3160</a><a class="contact-action" href="mailto:lovesj1978@naver.com">이메일 lovesj1978@naver.com</a></div></div><a class="btn dark" id="business-link" href="https://link.inpock.co.kr/kkoomkiri">프로필에서 비즈니스 제안 <span aria-hidden="true">↗</span></a></div></section>
+<section class="wrap content-section faq" aria-labelledby="faq-title"><p class="eyebrow green">FAQ</p><h2 id="faq-title">시작 전에 확인하세요.</h2>
+<details><summary>무료 실습에 가입이나 결제가 필요한가요?</summary><p>홈페이지의 첫 실습과 챌린지 DAY 1–7은 별도 가입이나 결제 없이 열립니다. 프롬프트 실행에는 사용하는 AI 서비스의 계정이 필요할 수 있습니다.</p></details>
+<details><summary>무료와 정규과정은 무엇이 다른가요?</summary><p>무료는 제공 예시로 결과를 한 번 만들어 보는 실습입니다. 정규과정은 내 업무의 출력 기준을 정하고, 다른 예시에도 통하는 작업 흐름을 설계합니다.</p></details>
+<details><summary>회사 자료를 그대로 넣어도 되나요?</summary><p>아니요. 회사의 AI 사용 정책을 따르고, 고객 정보나 기밀 정보가 없는 가상 자료 또는 식별 정보를 제거한 자료로 실습하세요.</p></details></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>꿈끼리AI</strong><p>함께 배우는 실무 AI 교육</p></div><div><a id="youtube-link" href="https://www.youtube.com/@koom_kiri">유튜브 ↗</a><a href="notices.html">공지사항</a><a href="assessment.html">AI 활용 검사</a><a href="#business">문의하기</a></div></div></footer>
+</body></html>

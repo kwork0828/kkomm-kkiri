@@ -23,6 +23,8 @@
   }
   const doneDays = () => Object.keys(state.done).map(Number);
 
+  const courseBridge = "<aside class=\"dream-bridge\"><p><strong>이제 예시를 내 업무에 적용해 보세요.</strong><br>정규과정에서는 내 업무용 결과 양식과 검토 기준까지 만듭니다.</p><a href=\"index.html#course\">꿈끼리AI 정규과정 보기 →</a></aside>";
+
   // ---------- 공통 ----------
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function promptHTML(s) { return esc(s).replace(/\[([^\]\n]+)\]/g, '<span class="hl">[$1]</span>'); }
@@ -156,7 +158,8 @@
     $('dayBody').innerHTML = head + d.blocks.map(blockHTML).join('') + `
       <h3>완료 체크</h3>
       <ul class="check">${d.checks.map((c, i) => `<li><input type="checkbox" data-i="${i}" ${checks[i] ? 'checked' : ''}> ${esc(c)}</li>`).join('')}</ul>
-      ${isDone ? `<div class="donebox">🎉 ${state.done[n]}에 완료한 실습이에요</div>` : ''}`;
+      ${isDone ? `<div class="donebox">🎉 ${state.done[n]}에 완료한 실습이에요</div>` : ''}
+      ${isDone && (n === 1 || n === 7) ? courseBridge : ''}`;
 
     // 복사 버튼
     $('dayBody').querySelectorAll('.prompt').forEach((box, i) => {
@@ -177,7 +180,7 @@
     const d = DAYS.find((x) => x.n === n);
     const checks = state.checks[n] || [];
     const all = d.checks.every((_, i) => checks[i]);
-    const nxt = n < DAYS.length ? n + 1 : null;
+    const nxt = n < DAYS.length && (n !== 7 || state.hasKey) ? n + 1 : null;
     if (state.done[n]) {
       setCTA('완료한 실습이에요. 다음으로 넘어가세요!', ['← 목록', () => (location.hash = '#/')],
         [nxt ? `다음 실습 · DAY ${nxt}` : '내 진도 보기', () => (nxt ? (location.hash = '#/day/' + nxt) : (location.hash = '#/me'))]);

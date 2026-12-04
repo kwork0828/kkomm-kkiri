@@ -1,39 +1,41 @@
-# 그린 AI 챌린지 (green-ai-challenge)
+# 꿈끼리AI 홈페이지
 
-`https://green-ai-challenge.vercel.app` 에 배포된 Vercel 프로젝트 `site`의 소스를 그대로 옮긴 저장소입니다.
+> AI 로 꿈을 꾸고 이루는 사람들끼리, 꿈끼리 AI 입니다.
 
-- 원본 배포: Vercel 프로젝트 `site` (프로덕션 배포 `3d164Ps8H`, 2026-12-01 경 `vercel deploy` CLI로 배포)
-- 배포 URL: https://green-ai-challenge.vercel.app
-- 소스 회수: Vercel 배포 화면의 Source 탭에 있는 7개 파일을 배포 URL에서 그대로 내려받아 옮겼습니다. 빌드 과정이 없는 정적 사이트라 배포본이 곧 소스입니다.
+황준식 강사의 실무 AI 교육 사이트입니다. 빌드 과정이 없는 **정적 사이트**라 이 저장소의 파일이 그대로 배포본입니다.
 
-## 구성
+- 운영 목표 주소: https://kkoomkiri.com (Cloudflare Pages)
+- 이전 공개본: https://kkoomkiri-ai-site-v2.vercel.app · 검토본: https://kkoomkiri-academy-review.vercel.app
 
-| 파일 | 설명 |
-| --- | --- |
-| `index.html` | 화면 골격. `#/`, `#/about`, `#/me` 해시 라우팅 |
-| `style.css` | 전체 스타일 (Pretendard CDN 사용) |
-| `data.js` | 사이트 설정 + 1주차 실습 8개 콘텐츠 (`window.SITE`) |
-| `app.js` | 화면 렌더링, 진도 저장(localStorage 키 `green-ai-7day-v1`) |
-| `chase.js` | DAY 4 실습 데모(보고서 변환 예시) |
-| `game.js` | 미니 게임/데모 |
-| `keys.js` | 참가 인증키의 SHA-256 지문 목록(`window.KEY_HASHES`). 원문 키는 들어 있지 않습니다. |
-
-## 로컬에서 보기
-
-빌드 도구가 필요 없는 정적 사이트입니다.
+## 다른 노트북에서 이어서 작업하기
 
 ```bash
-# 아무 정적 서버나 사용
-python3 -m http.server 8000
-# → http://localhost:8000
+git clone https://github.com/kwork0828/kkomm-kkiri.git
+cd kkomm-kkiri
+git pull            # 이미 받아둔 경우 최신으로 맞추기
 ```
 
-## 배포
+1. 폴더를 VS Code로 열고 `index.html`을 Live Preview(또는 `npx serve .`, `python -m http.server 8000`)로 엽니다.
+2. AI 도구(Codex, Claude Code, Aside 등)에게는 먼저 **`AGENTS.md`를 읽으라고** 하세요. 작업 규칙과 지금까지의 결정 사항이 정리돼 있습니다.
+3. 수정 후 `git add . && git commit -m "변경 내용" && git push` 하면 연결된 호스팅이 자동 배포합니다.
 
-Vercel에 GitHub 저장소를 연결하면 `main` 브랜치 push 시 자동 배포됩니다.
-프로젝트 설정에서 Framework Preset은 `Other`, Build Command는 비움, Output Directory는 `.`(또는 비움)으로 두면 됩니다.
+## 파일 구성
 
-## 참고 (원본 배포에 없던 것들)
+| 파일 | 역할 |
+|---|---|
+| `index.html`, `dream.css`, `dream.js` | 홈(브랜드, 무료·유료 카드, 강사 소개, 출강 문의) |
+| `brand-config.js` | 인포크·유튜브·문의·모집/판매 링크 설정 |
+| `free-course.html`, `paid-course.html`, `lesson.html`, `classroom.html` | 무료 30일 챌린지, 유료 12강, 강의 상세, 내 강의 |
+| `academy-data.js`, `academy.js`, `academy.css`, `academy-videos.js` | 강의 원고 데이터, 검색·진도, 강의별 유튜브 ID |
+| `assessment.html`, `assessment.js` | 12문항 AI 활용 수준진단 |
+| `notices.html` | 공지사항(정적) |
+| `challenge.html`, `app.js`, `data.js`, `game.js`, `chase.js`, `keys.js`, `style.css` | 기존 그린 AI 7일 챌린지(옛 `/#/day/N` 주소 호환) |
+| `docs/` | 커리큘럼 벤치마킹, 촬영 가이드, 운영 가이드 |
 
-- `keys.js` 맨 위 주석이 가리키는 `tools/make-keys.js`(인증키 지문 생성 스크립트)는 배포본에 포함되어 있지 않습니다.
-- `data.js` 주석이 참조하는 `docs/실습자료_리뉴얼.md` 원본 문서도 배포본에는 없습니다.
+## 자주 하는 수정
+
+- **유튜브 영상 연결**: `academy-videos.js`에 `'free-1': '영상ID11자리'` 형식으로 추가
+- **공지 올리기**: `notices.html`의 `<article class="panel">` 블록을 복사해 위에 추가
+- **유료 모집 열기**: `brand-config.js`의 `checkoutUrl`과 `courseFacts`를 함께 입력(일정·수강료·환불 조건이 있는 판매 페이지)
+
+진도는 로그인 없이 브라우저 `localStorage`(`dream-academy-v1`, 옛 챌린지는 `green-ai-7day-v1`)에 저장되므로 기기·도메인 간에 옮겨지지 않습니다.
