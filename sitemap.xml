@@ -8,4 +8,5 @@
   <url><loc>https://kkoomkiri.com/challenge.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://kkoomkiri.com/links</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://kkoomkiri.com/refund.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://kkoomkiri.com/solutions</loc></url>
 </urlset>
