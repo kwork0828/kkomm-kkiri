@@ -1,0 +1,49 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const root = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const SITE = 'https://kkoomkiri.com';
+const pages = {
+  'index.html': { path: '/', desc: null },
+  'free-course.html': { path: '/free-course.html', desc: '가입·결제 없이 하루 한 미션으로 AI를 익히는 그린 AI 30일 챌린지. 예제를 따라 하며 바로 쓸 결과물을 만들어 보세요.' },
+  'paid-course.html': { path: '/paid-course.html', desc: '내 업무 양식으로 AI 자동화를 완성하는 12강 정규과정, 꿈끼리AI 업무자동화 실전반.' },
+  'classroom.html': { path: '/classroom.html', desc: '내가 듣는 꿈끼리AI 강의와 진도를 이어서 볼 수 있어요.' },
+  'lesson.html': { path: '/lesson.html', desc: '꿈끼리AI 실습 강의. 화면을 보며 따라 하는 실무 AI.' },
+  'assessment.html': { path: '/assessment.html', desc: null },
+  'notices.html': { path: '/notices.html', desc: null },
+  'refund.html': { path: '/refund.html', desc: null },
+  'challenge.html': { path: '/challenge.html', desc: '그린 AI 7일 챌린지. 하루 한 미션으로 AI 실습을 시작해요.' },
+};
+const ld = {
+  '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: '꿈끼리AI', url: SITE + '/',
+  logo: SITE + '/icons/icon-512.png', slogan: 'AI 로 꿈을 꾸고 이루는 사람들끼리, 꿈끼리 AI 입니다.',
+  founder: { '@type': 'Person', name: '황준식', jobTitle: 'AI 교육 강사' },
+  sameAs: ['https://www.youtube.com/@koom_kiri', 'https://link.inpock.co.kr/kkoomkiri'],
+};
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+for (const [file, cfg] of Object.entries(pages)) {
+  let html = readFileSync(root + file, 'utf8');
+  if (html.includes('<!-- kk-meta -->')) { console.log('skip', file); continue; }
+  const head = html.match(/<head>([\s\S]*?)<\/head>/)[1];
+  const has = (re) => re.test(head);
+  const title = (head.match(/<title>([^<]+)<\/title>/) || [])[1] || '꿈끼리AI';
+  const desc = cfg.desc || (head.match(/<meta name="description" content="([^"]+)"/) || [])[1] || 'AI 로 꿈을 꾸고 이루는 사람들끼리, 꿈끼리 AI 입니다.';
+  const url = SITE + cfg.path;
+  const t = [];
+  if (!has(/name="description"/)) t.push(`<meta name="description" content="${esc(desc)}">`);
+  if (!has(/name="theme-color"/)) t.push('<meta name="theme-color" content="#f7f7f1">');
+  if (!has(/rel="canonical"/)) t.push(`<link rel="canonical" href="${url}">`);
+  if (!has(/property="og:type"/)) t.push('<meta property="og:type" content="website">');
+  if (!has(/property="og:title"/)) t.push(`<meta property="og:title" content="${esc(title)}">`);
+  if (!has(/property="og:description"/)) t.push(`<meta property="og:description" content="${esc(desc)}">`);
+  t.push('<meta property="og:site_name" content="꿈끼리AI"><meta property="og:locale" content="ko_KR">');
+  t.push(`<meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`);
+  t.push(`<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}/og.png">`);
+  if (!has(/rel="icon"/)) t.push('<link rel="icon" href="dream-mark.svg" type="image/svg+xml">');
+  t.push('<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="application-name" content="꿈끼리AI">');
+  if (file === 'index.html') t.push(`<script type="application/ld+json">${JSON.stringify(ld)}</script>`);
+  t.push('<script src="/pwa.js" defer></script>');
+  const block = '\n<!-- kk-meta -->' + t.join('') + '<!-- /kk-meta -->\n';
+  html = html.replace('</head>', block + '</head>');
+  writeFileSync(root + file, html);
+  console.log('ok', file, t.length);
+}
+
