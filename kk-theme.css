@@ -1,0 +1,33 @@
+/* 꿈끼리AI theme v2 (softest-style layout, brand green/lime) */
+:root{--k-ink:#111;--k-sub:#5b6660;--k-green:#1d5544;--k-deep:#0f1f1a;--k-lime:#c8f06a;--k-lime2:#e9fbbf;--k-bg:#f6f7f4;--k-line:#e5e8e2;--k-r:28px}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--k-ink);letter-spacing:-.02em}
+.kk-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(0,0,0,.05)}
+.kk-header-in{max-width:1680px;margin:0 auto;height:84px;display:flex;align-items:center;gap:24px;padding:0 clamp(16px,3vw,40px)}
+.kk-logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:26px;color:var(--k-ink);text-decoration:none;letter-spacing:-.04em;flex:none}
+.kk-logo img{width:40px;height:40px}.kk-logo b{color:var(--k-green)}
+.kk-menu{display:flex;gap:clamp(14px,2vw,34px);margin:0 auto}
+.kk-menu a{font-size:17px;font-weight:600;color:#222;text-decoration:none;white-space:nowrap}
+.kk-menu a:hover,.kk-menu a[aria-current=page]{color:var(--k-green)}
+.kk-actions{display:flex;gap:10px;flex:none}
+.kk-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid var(--k-ink);color:var(--k-ink);background:#fff;transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.kk-pill:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.kk-pill.black{background:var(--k-ink);color:#fff}
+.kk-pill.lime{background:var(--k-lime);border-color:var(--k-lime);color:var(--k-deep)}
+.kk-pill.green{background:var(--k-green);border-color:var(--k-green);color:#fff}
+.kk-pill.sm{height:44px;padding:0 20px;font-size:15px}
+.kk-burger{display:none;margin-left:auto}
+.kk-burger summary{list-style:none;cursor:pointer;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--k-line);font-size:22px}
+.kk-burger summary::-webkit-details-marker{display:none}
+.kk-burger nav{position:absolute;left:0;right:0;top:84px;background:#fff;padding:12px 20px 24px;box-shadow:0 20px 30px rgba(0,0,0,.08);display:grid;gap:4px}
+.kk-burger nav a{padding:12px 4px;font-size:18px;font-weight:700;color:var(--k-ink);text-decoration:none;border-bottom:1px solid var(--k-line)}
+@media(max-width:1180px){.kk-menu{display:none}.kk-actions .kk-pill:not(.black){display:none}.kk-burger{display:block}.kk-actions{margin-left:auto}.kk-burger{margin-left:0}}
+@media(max-width:560px){.kk-header-in{height:68px}.kk-burger nav{top:68px}.kk-logo{font-size:22px}.kk-logo img{width:32px;height:32px}.kk-actions .kk-pill{height:42px;padding:0 16px;font-size:14px}}
+/* subpage hero */
+.academy-hero{background:radial-gradient(1200px 500px at 50% 120%,#d9f99c 0,#f3fde0 45%,#fff 80%)!important;color:var(--k-ink)!important;text-align:center;padding:clamp(60px,9vw,120px) 0 clamp(50px,7vw,90px)!important}
+.academy-hero h1{color:var(--k-ink)!important;font-size:clamp(40px,6vw,80px)!important;font-weight:700!important;letter-spacing:-.05em;margin:14px auto 16px!important}
+.academy-hero p{color:var(--k-sub)!important;max-width:760px;margin-inline:auto!important;font-size:clamp(16px,1.6vw,20px)}
+.academy-hero .academy-kicker{display:inline-block;background:var(--k-green);color:#fff!important;border-radius:999px;padding:8px 20px;font-weight:700;font-size:15px!important;letter-spacing:0}
+.academy-hero .academy-home{color:var(--k-sub)!important;display:block;margin-bottom:18px}
+/* footer */
+.site-footer{background:#0d0f0e!important;color:#cfd5d1!important}
+.site-footer a{color:#fff!important}
