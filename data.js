@@ -1,7 +1,7 @@
 // 사이트 설정 + 1주차 실습 8개 (원본: docs/실습자료_리뉴얼.md)
 // 블록 종류: h(소제목) p(문단) prompt(복사 가능한 프롬프트) warn(주의) tip(팁) list(목록) table(표)
 window.SITE = {
-  name: '그린 AI 챌린지',
+  name: '꿈끼리AI 챌린지',
   author: '[작성자 이름]',      // ← 작성자 이름으로 바꾸기
   authorRole: 'AI 업무활용 코치',
   org: '그린솔루션',

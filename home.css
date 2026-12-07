@@ -109,3 +109,12 @@
 @media(max-width:560px){.h-fab{font-size:15px;padding:14px 20px}.h-top{bottom:76px}}
 
 .h-gray .teacher-details{border:0!important;padding:0!important;margin:0!important}.h-gray .teacher-details>section{border:0!important}
+
+/* character illustrations */
+.h-ill{border-radius:20px;mix-blend-mode:multiply;object-fit:contain;background:transparent}
+.h-svc img.h-ill{width:clamp(110px,12vw,180px);height:auto}
+.h-svc.dark img.h-ill{mix-blend-mode:normal;background:#fff;padding:6px}
+.h-card img.h-ill{width:100%;height:190px;margin:0 0 6px}
+.h-steps img.h-ill{width:100%;height:150px}
+.h-svc p{max-width:calc(100% - clamp(130px,14vw,200px))}
+@media(max-width:560px){.h-svc img.h-ill{position:static;display:block;margin-bottom:10px;width:140px}.h-svc p{max-width:none}}
