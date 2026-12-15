@@ -21,7 +21,7 @@
 .ab-step.s3{bottom:41%;width:calc(68% + 6vw);background:linear-gradient(180deg,#7fb85f,#5f9a45)}
 .ab-step.s4{bottom:61.5%;width:calc(52% + 6vw);background:linear-gradient(180deg,#e2fb9c,#c8f06a);color:var(--k-deep)}
 .ab-step.s4 small{opacity:.7}
-.ab-ele{position:absolute;bottom:75.5%;right:12%;width:clamp(90px,9.5vw,140px);height:auto;mix-blend-mode:multiply;z-index:2}
+.ab-ele{position:absolute;bottom:72%;right:12%;width:clamp(90px,9.5vw,140px);height:auto;mix-blend-mode:multiply;z-index:2}
 
 /* 2. 바로가기 띠 */
 .ab-strip{background:#fff;border-bottom:1px solid #eef1ea}
