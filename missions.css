@@ -1,0 +1,41 @@
+/* 꿈끼리AI 보너스 실전 과제 (missions.html) */
+.ms-board{border-color:#b9cfa8;background:linear-gradient(180deg,#fbfff2,#fff)}
+.ms-board-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.ms-board-top h2{margin:0}
+.ms-board-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ms-board-actions .btn{cursor:pointer;font:inherit;font-size:14px;font-weight:800}
+#ms-count{font-weight:800;color:var(--forest);margin:0 0 8px}
+.ms-toc{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ms-toc a{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+.ms-toc a:hover{background:#eef5e6}
+.ms-toc a.is-done{background:#e3f3d2;border-color:#9fc98a}
+.ms-toc a.is-done::before{content:'완료 ';color:var(--forest);font-size:12px}
+.ms-card{scroll-margin-top:100px}
+.ms-card.is-done{border-color:#9fc98a;box-shadow:0 0 0 2px #e3f3d2 inset}
+.ms-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.ms-no{font:800 13px var(--mono);color:var(--forest)}
+.ms-meta{font-size:13px;color:var(--muted);font-weight:700}
+.ms-card h2{margin:4px 0 8px}
+.ms-card h3{font-size:16px;margin:16px 0 6px;letter-spacing:-.02em}
+.ms-spark{background:#f3f6ef;border-radius:10px;padding:10px 12px;font-size:14px}
+.ms-spark b,.ms-note b,.ms-safe b{display:inline-block;margin-right:8px;font-size:12px;font-weight:800;padding:2px 7px;border-radius:5px;background:#234e40;color:#fff}
+.ms-sum{color:var(--ink)!important;font-weight:600}
+.ms-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ms-grid .plain-list{margin:4px 0 0}
+.ms-grid p{margin:4px 0 0}
+.ms-steps{margin:4px 0 8px;padding-left:22px}
+.ms-steps li{margin:4px 0}
+.ms-prompt{margin:12px 0;border:1px solid #c9d6c4;border-radius:12px;overflow:hidden;background:#10241d}
+.ms-prompt-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 8px 14px;background:#1d3a30;color:#e6f5d8;font-size:13px}
+.ms-copy{font:inherit;font-size:13px;font-weight:800;border:0;border-radius:8px;padding:6px 12px;background:var(--mint);color:var(--deep);cursor:pointer;flex:none}
+.ms-prompt pre{margin:0;padding:14px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.ms-prompt code{font:13px/1.6 var(--mono);color:#eef7ea}
+.ms-note{background:#fffbe8;border:1px solid #efe2a8;border-radius:10px;padding:10px 12px;color:var(--ink)!important;font-size:14px}
+.ms-note b{background:#8a6d00}
+.ms-safe{font-size:14px}
+.ms-safe b{background:#a33b2b}
+.ms-done{display:flex;align-items:center;gap:8px;margin-top:14px;padding:12px 14px;border:1px dashed #9fb8a4;border-radius:12px;font-weight:800;cursor:pointer;background:#f7faf4}
+.ms-done input{width:22px;height:22px;accent-color:var(--forest);flex:none}
+.ms-next{background:#f2f7ec}
+@media(max-width:700px){.ms-toc{grid-template-columns:1fr 1fr}.ms-grid{grid-template-columns:1fr}.ms-board-actions .btn{flex:1 1 auto}}
+@media(max-width:360px){.ms-toc{grid-template-columns:1fr}}
