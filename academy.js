@@ -19,13 +19,13 @@
   const url = (t, n) => 'lesson.html?' + (t === 'paid' ? 'track=paid&' : '') + 'day=' + n;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const freeCount = () => data.free.filter(x => state.done[key('free', x.day)]).length;
-  const dayOf = n => (n - 1) % 6 + 1;                                  // 1~6일차. 6일차는 토요일 작품
+  const dayOf = n => (n - 1) % 6 + 1;                                  // 그 주의 몇째 장인지. 여섯째 장은 주간 작품
   const isOpen = (t, n) => t !== 'paid' || n <= C.open;                // 유료는 앞의 두 장만 맛보기로 연다
   const none = '<p class="academy-card">검색 결과가 없습니다. 다른 단어로 검색해 보세요.</p>';
 
   /* 강의 목록 */
   const FREE = [[1, 7, 'AI 활용 기본기'], [8, 14, '회의와 문서 실습'], [15, 21, '자료 조사와 검증'], [22, 30, '반복 업무와 완주 프로젝트']];
-  const row = (t, x, no, tag) => '<li><a class="lesson-row" href="' + url(t, x.day) + '"><span class="day">' + no + '</span><span><b>' + esc(x.title) + '</b><small>' + (t === 'paid' && dayOf(x.day) === 6 ? '토요일 작품' : '결과물') + ' · ' + esc(x.result) + '</small></span>' + (tag ? '<span class="tag">' + tag + '</span>' : '<span></span>') + '</a></li>';
+  const row = (t, x, no, tag) => '<li><a class="lesson-row" href="' + url(t, x.day) + '"><span class="day">' + no + '</span><span><b>' + esc(x.title) + '</b><small>' + (t === 'paid' && dayOf(x.day) === 6 ? '주간 작품' : '결과물') + ' · ' + esc(x.result) + '</small></span>' + (tag ? '<span class="tag">' + tag + '</span>' : '<span></span>') + '</a></li>';
 
   const freeList = shown => FREE.map(([a, b, title], i) => {
     const list = shown.filter(x => x.day >= a && x.day <= b);
