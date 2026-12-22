@@ -1,6 +1,7 @@
 # 운영 가이드
 
 ## 배포 구조 (목표)
+- **connectdream.kr**: GitHub `kwork0828/kkomm-kkiri` `connectdream-v4` 브랜치 → **GitHub Pages** (루트 `CNAME`=`connectdream.kr`, `.nojekyll`). DNS는 가비아에서 A `185.199.108.153`~`111.153` · `www` CNAME `kwork0828.github.io`.
 - GitHub `kwork0828/kkomm-kkiri` `main` → **Cloudflare Pages** 자동 배포 → 도메인 **kkoomkiri.com** (+ `www` → 본 도메인으로 이동)
 - Cloudflare Pages 설정: Framework preset `None`, Build command 비움, Build output directory `/`(루트)
 - 정적 파일 요청은 무료 플랜에서 무제한이며, 상업 사이트 운영이 가능합니다. Vercel Hobby는 개인·비상업용이라 공식 운영에는 쓰지 않습니다.

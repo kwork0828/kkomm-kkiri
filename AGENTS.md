@@ -19,7 +19,7 @@
 - 색·글자 크기·간격·버튼은 `kk-theme.css` 맨 위 토큰만 고칩니다. 홈은 `home.css`, 소개는 `about-v2.css`가 토큰을 가져다 씁니다. 페이지마다 새 색이나 새 버튼을 만들지 않습니다.
 - 모바일 기준: 글자 14px 이상(본문 16~17px), 누르는 곳 44px 이상, 첫 화면에 주 버튼 1개. 이모지 아이콘은 쓰지 않습니다.
 - `site.js`는 모든 페이지 공통(메뉴 위치, 상담 버튼 숨김, 목록 접기, connectdream.kr 주소일 때 이름 표시)입니다.
-- 두 도메인이 같은 파일을 쓰므로 사이트 안 링크는 상대 주소로 적고, canonical·og:url은 `https://kkoomkiri.com/페이지`(.html 없이)로 통일합니다.
+- 사이트 안 링크는 상대 주소로 적고, canonical·og:url은 `https://connectdream.kr/페이지`(.html 없이)로 통일합니다. (운영 `main` → kkoomkiri.com / Cloudflare Pages, `connectdream-v4` → connectdream.kr / GitHub Pages)
 
 ## 작업 방식
 - 수정 후 PC(1366px)와 모바일(390px, 320px)에서 가로 넘침이 없는지 확인합니다.

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /api/
 
-Sitemap: https://kkoomkiri.com/sitemap.xml
+Sitemap: https://connectdream.kr/sitemap.xml

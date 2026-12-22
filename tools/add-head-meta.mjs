@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
-const SITE = 'https://kkoomkiri.com';
+const SITE = 'https://connectdream.kr';
 const pages = {
   'index.html': { path: '/', desc: null },
   'free-course.html': { path: '/free-course.html', desc: '가입·결제 없이 하루 한 미션으로 AI를 익히는 그린 AI 30일 챌린지. 예제를 따라 하며 바로 쓸 결과물을 만들어 보세요.' },
