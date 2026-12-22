@@ -26,8 +26,9 @@ git pull            # 이미 받아둔 경우 최신으로 맞추기
 | `index.html`, `dream.css`, `dream.js` | 홈(브랜드, 무료·유료 카드, 강사 소개, 출강 문의) |
 | `kk-theme.css`, `home.css`, `about-v2.css`, `site.js` | 공통 디자인 토큰·버튼·머리·바닥글, 홈, 커넥트드림 소개, 공통 동작 |
 | `brand-config.js` | 인포크·유튜브·문의·모집/판매 링크 설정 |
-| `free-course.html`, `paid-course.html`, `lesson.html`, `classroom.html` | 무료 30일 챌린지, 유료 12강, 강의 상세, 내 강의 |
+| `free-course.html`, `paid-course.html`, `lesson.html`, `classroom.html` | 무료 30일 챌린지, 유료 12주 과정 안내, 강의 상세, 내 강의 |
 | `academy-data.js`, `academy.js`, `academy.css`, `academy-videos.js` | 강의 원고 데이터, 검색·진도, 강의별 유튜브 ID |
+| `img/` | 유료 과정 그림과 교재 화면, 공유 미리보기 이미지 |
 | `assessment.html`, `assessment.js` | 12문항 AI 활용 수준진단 |
 | `notices.html` | 공지사항(정적) |
 | `refund.html` | 결제·환불 규정 |
@@ -38,7 +39,7 @@ git pull            # 이미 받아둔 경우 최신으로 맞추기
 
 - **유튜브 영상 연결**: `academy-videos.js`에 `'free-1': '영상ID11자리'` 형식으로 추가
 - **공지 올리기**: `notices.html`의 `<article class="panel">` 블록을 복사해 위에 추가
-- **유료 결제**: 페이앱 결제링크(`https://www.payapp.kr/L/z4ppSC`)가 `index.html`·`paid-course.html`에 들어 있습니다. 가격·링크 변경 시 `refund.html`·`notices.html`도 함께 수정
+- **유료 결제**: `paid-course.html`의 신청 단추 두 개가 래피드(`https://www.latpeed.com/products/vz7_3`)로 연결됩니다. 페이앱 결제링크(`https://www.payapp.kr/L/z4ppSC`)는 지금 화면에 쓰지 않습니다. 가격·링크·개강일 변경 시 `index.html`·`academy-data.js`의 `course`·`refund.html`·`notices.html`·`llms.txt`도 함께 수정
 - **환불규정**: `refund.html`
 
 진도는 로그인 없이 브라우저 `localStorage`(`dream-academy-v1`, 옛 챌린지는 `green-ai-7day-v1`)에 저장되므로 기기·도메인 간에 옮겨지지 않습니다.
