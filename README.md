@@ -29,6 +29,7 @@ git pull            # 이미 받아둔 경우 최신으로 맞추기
 | `free-course.html`, `paid-course.html`, `lesson.html`, `classroom.html` | 무료 30일 챌린지, 유료 12주 과정 안내, 강의 상세, 내 강의 |
 | `academy-data.js`, `academy.js`, `academy.css`, `academy-videos.js` | 강의 원고 데이터, 검색·진도, 강의별 유튜브 ID |
 | `img/` | 유료 과정 그림과 교재 화면, 공유 미리보기 이미지 |
+| `haru/` | 유료 교재 체험판(1·2장). 비공개 저장소에서 만들어 넣은 것이라 직접 고치지 않음 |
 | `assessment.html`, `assessment.js` | 12문항 AI 활용 수준진단 |
 | `notices.html` | 공지사항(정적) |
 | `refund.html` | 결제·환불 규정 |

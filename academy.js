@@ -83,9 +83,9 @@
     }
     if (open) { state.last = { track: t === 'paid' ? 'haru' : 'free', day: n }; save(); }
     const tag = t === 'free' ? '무료 · DAY ' + n : '유료 · ' + x.week + '주 ' + dayOf(n) + '일차 · ' + (open ? '무료 미리보기' : '커리큘럼');
-    const locked = '<p>이 장의 글과 그림, 실습은 수강생에게 열립니다. 어떤 과정인지 먼저 보고 싶다면 <a href="' + url('paid', 1) + '">첫 장을 무료로 해 보세요</a>. 신청은 <a href="paid-course.html#plans">유료 과정 안내</a>에서 할 수 있습니다.</p>';
+    const locked = '<p>이 장의 글과 그림, 실습은 수강생에게 열립니다. 어떤 과정인지 먼저 보고 싶다면 <a href="haru/">첫 장을 무료로 해 보세요</a>. 신청은 <a href="paid-course.html#plans">유료 과정 안내</a>에서 할 수 있습니다.</p>';
     const mission = '<h2>실습 미션</h2><p>' + esc(x.task) + '</p><h2>완료 체크</h2><p>' + esc(x.check) + '</p><p>가상 자료나 사용이 승인된 자료로 실습하세요.</p><button id="mark" class="btn dark" type="button"></button><p id="mark-status" role="status"></p>';
-    const more = t === 'paid' && open ? '<section class="academy-card"><h2>수강하면 이 장에서 더 하는 것</h2><p>눌러 보는 그림이 든 읽을거리, 확인 문제 세 개, 내 설명에 빨간 색연필로 답해 주는 AI 코치 검사가 이어집니다.</p><a class="text-link" href="paid-course.html#inside">교재 화면 보기 →</a></section>' : '';
+    const more = t === 'paid' && open ? '<section class="academy-card"><h2>이 장을 교재 그대로 해 보기</h2><p>눌러 보는 그림이 든 읽을거리, 확인 문제 세 개, 내 설명에 빨간 색연필로 답해 주는 AI 코치 검사까지 체험판에서 끝까지 해 볼 수 있습니다.</p><a class="btn dark" href="haru/">교재 체험판 열기 →</a></section>' : '';
     $('lesson').innerHTML = '<div class="lesson-nav"><a href="' + list + '">← 강의 목록</a><a href="classroom.html">내 강의 →</a></div>'
       + '<article class="academy-card lesson-detail"><span class="tag">' + tag + '</span><h2>오늘의 목표</h2><p>' + esc(x.goal) + '</p><h2>만들 결과물</h2><p>' + esc(x.result) + '</p>' + (open ? mission : locked) + '</article>'
       + (cp ? '<section class="academy-card"><h2>프로젝트 확인점</h2><p>' + esc(cp) + '</p></section>' : '') + (t === 'free' ? video(t, n) : more)
