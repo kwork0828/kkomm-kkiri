@@ -24,6 +24,7 @@ git pull            # 이미 받아둔 경우 최신으로 맞추기
 | 파일 | 역할 |
 |---|---|
 | `index.html`, `dream.css`, `dream.js` | 홈(브랜드, 무료·유료 카드, 강사 소개, 출강 문의) |
+| `kk-theme.css`, `home.css`, `about-v2.css`, `site.js` | 공통 디자인 토큰·버튼·머리·바닥글, 홈, 커넥트드림 소개, 공통 동작 |
 | `brand-config.js` | 인포크·유튜브·문의·모집/판매 링크 설정 |
 | `free-course.html`, `paid-course.html`, `lesson.html`, `classroom.html` | 무료 30일 챌린지, 유료 12강, 강의 상세, 내 강의 |
 | `academy-data.js`, `academy.js`, `academy.css`, `academy-videos.js` | 강의 원고 데이터, 검색·진도, 강의별 유튜브 ID |
