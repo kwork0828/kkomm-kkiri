@@ -105,7 +105,7 @@
   /* ---------- 커리큘럼 ---------- */
   function pageMap() {
     const nx = nextLesson();
-    return '<header class="page-h"><h1>12주 커리큘럼</h1><p>하루 한 장씩 닷새, 토요일에는 작품 하나. 모두 72장입니다. 60장 이상 끝내고, 작품을 10개 이상 만들고, 코치 인터뷰를 3번 마치면 수료입니다.</p></header>' + CURRICULUM.map(p => {
+    return '<header class="page-h"><h1>12주 커리큘럼</h1><p>하루 한 장씩 닷새를 배우고, 여섯째 날에는 작품 하나를 만듭니다. 모두 72장입니다. 60장 이상 끝내고, 작품을 10개 이상 만들고, 코치 인터뷰를 3번 마치면 수료입니다.</p></header>' + CURRICULUM.map(p => {
       const ids = ALL.filter(x => x.part === p), dn = ids.filter(x => isPass(x.id)).length;
       return '<section class="part"><header><i>' + p.n + '</i><h2>' + esc(p.name) + ' <small class="muted num" style="font-family:var(--sans);font-size:.9rem;font-weight:600">' + dn + '/' + ids.length + '장</small></h2><p>' + esc(p.end) + '</p></header>' + (SCENES['part' + p.n] ? '<div class="part-pic">' + SCENES['part' + p.n]() + '</div>' : '') + '<div class="weeks">' + p.weeks.map(w => {
         const L = ALL.filter(x => x.w === w.w), d2 = L.filter(x => isPass(x.id)).length, ready = has(w.w + '-1');
