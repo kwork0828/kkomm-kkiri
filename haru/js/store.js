@@ -62,6 +62,6 @@
     return out;
   };
 
-  Store.ymd = ymd; Store.dayOf = dayOf; Store.blank = blank;
+  Store.ymd = ymd; Store.dayOf = dayOf; Store.blank = blank; Store.merge = merge;
   window.Store = Store;
 })();

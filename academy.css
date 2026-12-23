@@ -12,6 +12,7 @@
 .cr-facts div{padding:16px 18px;background:#fff;border:1px solid var(--k-line);border-radius:var(--r-m)}
 .cr-facts dt{font-size:var(--fs-cap);font-weight:700;color:var(--k-sub)}
 .cr-facts dd{margin:4px 0 0;font-size:18px;font-weight:800;line-height:1.45}
+.enroll-price strong:first-child{margin-left:0}
 .academy-card h3{font-size:20px;letter-spacing:-.03em}
 .cr-fit{margin-top:20px}.cr-fit>div{padding:18px 20px 6px;border-radius:var(--r-m);background:var(--k-bg)}
 .cr-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0 0;padding:0;list-style:none;counter-reset:s}

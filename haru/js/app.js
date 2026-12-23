@@ -5,14 +5,17 @@
   const STEP = { review: '되짚기', read: '읽기', do: '따라 하기', quiz: '확인 문제', coach: '코치 검사' };
   const STAGE = 72, DAYN = ['일', '월', '화', '수', '목', '금', '토'];
   const info = id => ALL.find(x => x.id === id);
-  const has = id => !!LESSONS[id];
+  /* 교실(classroom): 본문을 여는 순간 한 장씩 서버에서 받아 온다. 그 전에는 META에 목표와 시간만 있다. classroom/client.js 가 window.Room을 만든다 */
+  const ROOM = window.Room, META = window.META || {};
+  const card = id => LESSONS[id] || META[id], has = id => !!card(id), here = id => !!LESSONS[id];
   /* 홈페이지 체험판: 앞의 몇 장만 들어 있다. 도구/홈페이지판.mjs 가 켠다 */
   const TRIAL = window.HANJANG_TRIAL, LATER = TRIAL ? '수강 후 열림' : '준비 중';
   const stepsOf = id => info(id).no === 1 ? ['read', 'do', 'quiz', 'coach'] : ['review', 'read', 'do', 'quiz', 'coach'];
   const lessonOf = id => S.s.lessons[id];
   const isDone = id => !!(lessonOf(id) && lessonOf(id).done);
   const free = () => !!TRIAL || !!S.s.ui.free; // 둘러보기: 순서와 상관없이 모든 장을 열어 둔다. 도장은 코치 검사를 받아야 찍힌다.
-  const isOpen = id => { const n = info(id).no; return free() || n === 1 || isDone(ALL[n - 2].id); };
+  const shut = id => !!ROOM && ROOM.shut(id); // 교실의 개강일 전에는 첫 두 장만 열린다
+  const isOpen = id => { const n = info(id).no; return !shut(id) && (free() || n === 1 || isDone(ALL[n - 2].id)); };
   /* 3주차부터는 내 컴퓨터의 코딩 AI와 일한다. 주마다 쓰는 폴더 */
   const WORK = { 3: 'shop', 4: 'shop', 5: 'dues', 6: 'health', 7: 'guestbook', 8: 'broken', 9: 'memo', 10: 'check', 11: 'helper', 12: 'myapp' };
   /* 주마다 정한 폴더와 다른 날. ''는 폴더를 쓰지 않는 날, NEW는 폴더를 처음 만드는 날, HAND는 코딩 AI 없이 손으로 여는 날 */
@@ -32,7 +35,7 @@
   const streak = () => S.streak(S.s.log.map(l => l.date), S.s.profile.days);
   const endDay = () => { // 고른 요일에 하루 한 장씩 하면 72장이 끝나는 날
     let n = ALL.filter(x => !isDone(x.id)).length; if (!n) return '';
-    const d = S.dayOf(S.ymd()); if (S.s.log.some(l => l.date === S.ymd())) d.setDate(d.getDate() + 1);
+    const d = S.dayOf(ROOM ? ROOM.first(S.ymd()) : S.ymd()); if (S.s.log.some(l => l.date === S.ymd())) d.setDate(d.getDate() + 1);
     for (;; d.setDate(d.getDate() + 1)) if (S.s.profile.days.includes(d.getDay()) && --n === 0) return S.ymd(d);
   };
   const endLine = () => { const e = endDay(); return e ? '이 요일에 한 장씩 하면 <b class="num">' + dateK(e) + '</b>에 72장이 끝납니다. ' : ''; };
@@ -52,7 +55,9 @@
 
   /* 코치 서버에 묻기 */
   async function ask(mode, text) {
-    const r = await fetch('/api/coach', { method: 'POST', headers: { 'content-type': 'application/json', 'x-hanjang': '1' }, body: JSON.stringify({ mode, text, tone: S.s.profile.tone, model: S.s.ui.model }) });
+    if (ROOM && mode === 'make') return ROOM.make(text, cur.id);
+    const r = await fetch('/api/coach', { method: 'POST', headers: { 'content-type': 'application/json', 'x-hanjang': '1' }, body: JSON.stringify({ mode, text, tone: S.s.profile.tone, model: S.s.ui.model, lesson: cur ? cur.id : '' }) });
+    if (ROOM && r.status === 401) ROOM.gone();
     const j = await r.json().catch(() => ({ error: '코치 서버의 답을 읽지 못했습니다.' }));
     if (!r.ok || j.error) throw new Error(j.error || '코치와 연결하지 못했습니다.');
     return j.data;
@@ -72,7 +77,7 @@
       h += '<tr class="' + (pi && !wi ? 'part' : '') + '"><th scope="row">' + w.w + '주</th>' + ALL.filter(x => x.w === w.w).map(x => {
         const r = lessonOf(x.id), nm = nameOf(x);
         if (r && r.done) return '<td><a class="cell done ' + (r.verdict === 'again' ? 'again' : '') + '" href="#/l/' + x.id + (r.verdict === 'again' ? '/coach' : '') + '" aria-label="' + esc(nm) + (r.verdict === 'again' ? ', 다시 보기' : ', 도장 받음') + '" title="' + esc(x.t) + '"><span>' + (r.verdict === 'again' ? '또' : '참') + '</span></a></td>';
-        if (nx && x.id === nx.id && has(x.id)) return '<td><a class="cell now" href="#/l/' + x.id + '" aria-label="' + esc(nm) + ', 지금 할 차례" title="' + esc(x.t) + '">' + (r && r.reached ? '중' : S.s.log.some(l => l.date === S.ymd()) ? '다음' : '오늘') + '</a></td>';
+        if (nx && x.id === nx.id && has(x.id) && !shut(x.id)) return '<td><a class="cell now" href="#/l/' + x.id + '" aria-label="' + esc(nm) + ', 지금 할 차례" title="' + esc(x.t) + '">' + (r && r.reached ? '중' : S.s.log.some(l => l.date === S.ymd()) ? '다음' : '오늘') + '</a></td>';
         return '<td><span class="cell" title="' + esc(x.t) + '"><span class="sr">' + esc(nm) + ', 아직</span></span></td>';
       }).join('') + '</tr>';
     }));
@@ -83,8 +88,9 @@
     const again = ALL.filter(y => isDone(y.id) && !isPass(y.id));
     const last = [...ALL].reverse().map(y => ({ y, r: lessonOf(y.id) })).find(o => o.r && o.r.feedbacks.length);
     let left;
-    if (x && has(x.id)) {
-      const L = LESSONS[x.id], r = lessonOf(x.id), sp = stepsOf(x.id), cur = r ? r.step : 0;
+    if (x && shut(x.id)) left = '<section class="sheet pad"><p class="q-label">개강을 기다리는 중</p><h1 class="today-q">' + esc(ROOM.when) + '에 ' + label(x) + '가 열립니다.</h1><p class="today-t">미리 해 본 첫 두 장은 언제든 다시 볼 수 있습니다. 한 번 더 고쳐 쓰면 도장이 또렷해집니다.</p><div class="row" style="margin-top:1.3rem"><a class="btn main" href="#/map">12주 동안 만드는 것 보기</a></div></section>';
+    else if (x && has(x.id)) {
+      const L = card(x.id), r = lessonOf(x.id), sp = stepsOf(x.id), cur = r ? r.step : 0;
       const doneToday = S.s.log.some(l => l.date === S.ymd());
       left = '<section class="sheet">' + strip(x, r) + '<div class="pad"><p class="q-label">' + (x.sat ? '이번 주 작품' : doneToday ? '다음 질문' : '오늘의 질문') + '</p><h1 class="today-q">' + esc(x.q) + '</h1><p class="today-t">' + esc(x.t) + '</p><dl class="facts"><dt>오늘 하는 일</dt><dd>' + esc(L.goal) + '</dd><dt>걸리는 시간</dt><dd class="num">' + L.min + '분 안팎</dd><dt>이번 주에 만드는 것</dt><dd>' + esc(x.week.make) + '</dd></dl><ol class="dots">' + sp.map((k, i) => { const d = r && i < r.reached; return '<li class="' + (d ? 'done' : i === cur ? 'now' : '') + '"><i>' + (d ? icon('check') : i + 1) + '</i>' + STEP[k] + '</li>'; }).join('') + '</ol><a class="btn main big" href="#/l/' + x.id + '">' + (r && r.reached ? STEP[sp[cur]] + '부터 이어서 하기' : doneToday ? '한 장 더 하기' : '오늘 한 장 시작하기') + icon('right') + '</a>' + (doneToday ? '<p class="muted" style="margin-top:.9rem">오늘 몫은 이미 끝냈습니다. 여기서 쉬어도 좋습니다.</p>' : '') + '</div></section>';
     } else {
@@ -92,14 +98,14 @@
     }
     const memo = last ? '<section class="sheet memo"><h2>코치의 쪽지 (' + label(last.y) + ')</h2><p class="pen">' + esc(last.r.feedbacks[last.r.feedbacks.length - 1].data.headline || '수고하셨습니다') + '</p>' + (last.r.feedbacks[last.r.feedbacks.length - 1].data.next ? '<p><b>해 볼 일</b> ' + esc(last.r.feedbacks[last.r.feedbacks.length - 1].data.next) + '</p>' : '') + '</section>' : '';
     const ag = again.length ? '<section class="sheet pad"><h2 style="font-size:1.15rem">한 번 더 쓰면 도장이 찍힙니다</h2><ul style="margin-top:.7rem;display:grid;gap:.6rem">' + again.map(y => '<li class="row" style="justify-content:space-between"><span>' + esc(nameOf(y)) + '</span><a class="btn small" href="#/l/' + y.id + '/coach">' + icon('note') + '다시 쓰기</a></li>').join('') + '</ul></section>' : '';
-    return '<div class="today"><div class="side">' + left + memo + ag + '</div><div class="side"><section class="sheet attend"><div class="pad"><h2>진도율</h2><div class="big-pct"><b class="num">' + pct + '%</b><span class="num">72장 가운데 ' + dn.length + '장' + (again.length ? ', 다시 볼 장 ' + again.length : '') + '</span></div><div class="track" role="img" aria-label="진도율 ' + pct + '퍼센트"><i style="width:' + (dn.length ? Math.max(2, dn.length / STAGE * 100) : 0) + '%"></i></div>' + grid() + '<ul class="legend"><li><span class="cell done"><span>참</span></span>통과</li><li><span class="cell done again"><span>또</span></span>다시 보기</li><li><span class="cell now" style="font-size:0">.</span>지금 차례</li></ul></div><div class="mini" style="border-top:1px solid var(--line-2)"><div><b class="num">' + st.n + '일</b><span>연속 공부</span></div><div><b class="num">' + wk + '/' + S.s.profile.days.length + '</b><span>이번 주</span></div><div><b>' + (st.cardUsed ? '씀' : '1장') + '</b><span>휴식카드</span></div></div></section></div></div>';
+    return '<div class="today"><div class="side">' + (ROOM ? ROOM.board() : '') + left + memo + ag + '</div><div class="side"><section class="sheet attend"><div class="pad"><h2>진도율</h2><div class="big-pct"><b class="num">' + pct + '%</b><span class="num">72장 가운데 ' + dn.length + '장' + (again.length ? ', 다시 볼 장 ' + again.length : '') + '</span></div><div class="track" role="img" aria-label="진도율 ' + pct + '퍼센트"><i style="width:' + (dn.length ? Math.max(2, dn.length / STAGE * 100) : 0) + '%"></i></div>' + grid() + '<ul class="legend"><li><span class="cell done"><span>참</span></span>통과</li><li><span class="cell done again"><span>또</span></span>다시 보기</li><li><span class="cell now" style="font-size:0">.</span>지금 차례</li></ul></div><div class="mini" style="border-top:1px solid var(--line-2)"><div><b class="num">' + st.n + '일</b><span>연속 공부</span></div><div><b class="num">' + wk + '/' + S.s.profile.days.length + '</b><span>이번 주</span></div><div><b>' + (st.cardUsed ? '씀' : '1장') + '</b><span>휴식카드</span></div></div></section></div></div>';
   }
   function weekCount() { const m = new Date(); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); const k = S.ymd(m); return S.s.log.filter(l => l.date >= k).length; }
 
   /* ---------- 처음 만나기 ---------- */
   function pageHello() {
     const p = S.s.profile, lv = [['first', '컴퓨터가 아직 낯설어요'], ['some', '문서와 인터넷은 해요'], ['ok', '웬만한 건 혼자 해요']];
-    return '<div class="hello sheet">' + (SCENES.cover || SCENES.cook)() + '<div class="pad"><div><h1>하루 한 장, 말로 만드는 첫 화면</h1><p style="margin-top:.6rem">여러분은 식당 사장님이고, AI는 요리사입니다. 주문하고, 맛보고, 다시 말하는 법을 하루 30분씩 배웁니다. 다 읽고 나면 코치가 빨간 색연필로 검사해 줍니다.</p></div><label class="field"><span>이름<small>출석부에 적힙니다</small></span><input id="h-name" maxlength="12" autocomplete="off" value="' + esc(p.name) + '" placeholder="예: 김영희"></label><fieldset class="field"><legend style="font-weight:800;margin-bottom:.45rem">컴퓨터는 얼마나 익숙하세요?</legend><div class="chips">' + lv.map(l => '<button type="button" class="chip" data-a="lv" data-v="' + l[0] + '" aria-pressed="' + (p.level === l[0]) + '">' + l[1] + '</button>').join('') + '</div></fieldset><label class="field"><span>만들어 보고 싶은 것<small>없으면 비워 두세요</small></span><input id="h-dream" maxlength="60" autocomplete="off" value="' + esc(p.dream) + '" placeholder="예: 우리 가게 메뉴판"></label><fieldset class="field"><legend style="font-weight:800;margin-bottom:.45rem">공부할 요일</legend><div class="chips">' + [1, 2, 3, 4, 5, 6, 0].map(d => '<button type="button" class="chip" data-a="day" data-v="' + d + '" aria-pressed="' + p.days.includes(d) + '">' + DAYN[d] + '</button>').join('') + '</div><p class="muted" style="margin-top:.5rem;font-size:.95rem">' + endLine() + '빠진 날이 있어도 매주 휴식카드 한 장이 연속 기록을 지켜 줍니다.</p></fieldset><div class="row"><button type="button" class="btn main big" data-a="hello-go">첫 장 펴기' + icon('right') + '</button><button type="button" class="btn plain" data-a="look">' + (TRIAL ? '커리큘럼 먼저 보기' : '먼저 둘러보기') + '</button></div><p class="muted" style="font-size:.92rem">' + (window.HANJANG_STATIC ? '이름과 기록은 지금 쓰는 브라우저 안에만 남습니다. 어디로도 보내지 않습니다.' : '이름과 기록은 이 컴퓨터 안에만 남습니다.') + '</p></div></div>';
+    return '<div class="hello sheet">' + (SCENES.cover || SCENES.cook)() + '<div class="pad"><div><h1>하루 한 장, 말로 만드는 첫 화면</h1><p style="margin-top:.6rem">여러분은 식당 사장님이고, AI는 요리사입니다. 주문하고, 맛보고, 다시 말하는 법을 하루 30분씩 배웁니다. 다 읽고 나면 코치가 빨간 색연필로 검사해 줍니다.</p></div><label class="field"><span>이름<small>출석부에 적힙니다</small></span><input id="h-name" maxlength="12" autocomplete="off" value="' + esc(p.name) + '" placeholder="예: 김영희"></label><fieldset class="field"><legend style="font-weight:800;margin-bottom:.45rem">컴퓨터는 얼마나 익숙하세요?</legend><div class="chips">' + lv.map(l => '<button type="button" class="chip" data-a="lv" data-v="' + l[0] + '" aria-pressed="' + (p.level === l[0]) + '">' + l[1] + '</button>').join('') + '</div></fieldset><label class="field"><span>만들어 보고 싶은 것<small>없으면 비워 두세요</small></span><input id="h-dream" maxlength="60" autocomplete="off" value="' + esc(p.dream) + '" placeholder="예: 우리 가게 메뉴판"></label><fieldset class="field"><legend style="font-weight:800;margin-bottom:.45rem">공부할 요일</legend><div class="chips">' + [1, 2, 3, 4, 5, 6, 0].map(d => '<button type="button" class="chip" data-a="day" data-v="' + d + '" aria-pressed="' + p.days.includes(d) + '">' + DAYN[d] + '</button>').join('') + '</div><p class="muted" style="margin-top:.5rem;font-size:.95rem">' + endLine() + '빠진 날이 있어도 매주 휴식카드 한 장이 연속 기록을 지켜 줍니다.</p></fieldset><div class="row"><button type="button" class="btn main big" data-a="hello-go">첫 장 펴기' + icon('right') + '</button><button type="button" class="btn plain" data-a="look">' + (TRIAL ? '커리큘럼 먼저 보기' : '먼저 둘러보기') + '</button></div><p class="muted" style="font-size:.92rem">' + (ROOM ? '기록은 교실에 저장됩니다. 휴대폰이나 다른 컴퓨터로 들어와도 하던 곳부터 이어집니다.' : window.HANJANG_STATIC ? '이름과 기록은 지금 쓰는 브라우저 안에만 남습니다. 어디로도 보내지 않습니다.' : '이름과 기록은 이 컴퓨터 안에만 남습니다.') + '</p></div></div>';
   }
 
   /* ---------- 커리큘럼 ---------- */
@@ -112,7 +118,7 @@
         return '<details class="week sheet" ' + (nx && nx.w === w.w ? 'open' : '') + '><summary><b>' + w.w + '주</b><div><h3>' + esc(w.t) + '</h3><p>' + esc(w.key) + '. 작품: ' + esc(w.make) + '</p></div><span class="st num">' + (ready ? d2 + '/6장' : LATER) + '</span></summary><ol class="lst">' + L.map(x => {
           const r = lessonOf(x.id), open = has(x.id) && isOpen(x.id), nm = '<span class="num">' + (x.sat ? '작품' : x.d + '일') + '</span><span>' + esc(x.t) + '<br><small>' + esc(x.q) + '</small></span>';
           if (open) return '<li><a href="#/l/' + x.id + '">' + nm + '<span class="tag ' + (r && r.done ? 'dn' : 'go') + '">' + (r && r.done ? (r.verdict === 'again' ? '다시 보기' : '통과') : r && r.reached ? '하는 중' : '열기') + '</span></a></li>';
-          return '<li><div>' + nm + '<span class="tag">' + (has(x.id) ? '앞 장 먼저' : LATER) + '</span></div></li>';
+          return '<li><div>' + nm + '<span class="tag">' + (shut(x.id) ? '개강하면 열림' : has(x.id) ? '앞 장 먼저' : LATER) + '</span></div></li>';
         }).join('') + '</ol></details>';
       }).join('') + '</div></section>';
     }).join('') + '<p style="margin-top:2rem"><a href="#/refs">이 과정을 만들 때 참고한 곳</a></p>';
@@ -122,7 +128,12 @@
   let cur = null; // {id, step}
   function pageLesson(id, stepName) {
     const x = info(id), L = LESSONS[id];
-    if (!x || !L || !isOpen(id)) { const nx = nextLesson(); return '<div class="sheet empty"><p>' + (L ? '앞 장을 끝내면 이 장이 열립니다.' : TRIAL ? '이 장은 수강생에게 열립니다. 체험판에서는 첫 두 장을 끝까지 해 볼 수 있습니다.' : '이 장은 아직 준비 중입니다.') + '</p><p class="row" style="margin-top:1rem;justify-content:center">' + (nx && LESSONS[nx.id] ? '<a class="btn main" href="#/l/' + nx.id + '">' + label(nx) + ' 이어서 하기</a>' : '') + '<a class="btn" href="#/map">커리큘럼 보기</a>' + (TRIAL && !L ? '<a class="btn" href="' + esc(TRIAL.url) + '">과정 안내 보기</a>' : '') + '</p></div>'; }
+    if (x && !L && has(id) && isOpen(id)) { // 교실에서 처음 여는 장
+      const mine = () => location.hash.replace(/^#\/?/, '').split('/')[1] === id;
+      ROOM.load(id).then(() => { if (mine()) go(); }, e => { if (mine()) $('#main').innerHTML = '<div class="sheet empty"><p>' + esc(e.message) + '</p><p class="row" style="margin-top:1rem;justify-content:center"><button type="button" class="btn main" data-a="again">다시 열기</button><a class="btn" href="#/">오늘 화면으로</a></p></div>'; });
+      return '<div class="sheet empty"><p role="status">' + label(x) + ' 장을 펴는 중입니다.</p></div>';
+    }
+    if (!x || !L || !isOpen(id)) { const nx = nextLesson(); return '<div class="sheet empty"><p>' + (x && shut(id) ? '이 장은 ' + esc(ROOM.when) + '에 열립니다. 그때까지 첫 두 장을 해 볼 수 있습니다.' : x && has(id) ? '앞 장을 끝내면 이 장이 열립니다.' : TRIAL ? '이 장은 수강생에게 열립니다. 체험판에서는 첫 두 장을 끝까지 해 볼 수 있습니다.' : '이 장은 아직 준비 중입니다.') + '</p><p class="row" style="margin-top:1rem;justify-content:center">' + (nx && has(nx.id) && isOpen(nx.id) ? '<a class="btn main" href="#/l/' + nx.id + '">' + label(nx) + ' 이어서 하기</a>' : '') + '<a class="btn" href="#/map">커리큘럼 보기</a>' + (TRIAL && !L ? '<a class="btn" href="' + esc(TRIAL.url) + '">과정 안내 보기</a>' : '') + '</p></div>'; }
     const r = S.rec(id), sp = stepsOf(id);
     if (stepName === 'end' && r.done) { cur = { id, step: 'end' }; return pageEnd(x, L, r); }
     let i = sp.indexOf(stepName); if (i < 0) i = Math.min(r.step, sp.length - 1); if (i > r.reached && !free()) i = r.reached;
@@ -146,7 +157,7 @@
   };
   const shuffle = (n, seed) => { const a = [...Array(n).keys()]; let s = seed * 9301 + 49297; for (let i = n - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
   function stepReview(x, L, r) {
-    if (!r.review || (!r.review.keys.length && !r.done)) { r.review = { keys: S.dueCards(x.no), ans: {} }; S.save(); }
+    if (!r.review || (!r.review.keys.length && !r.done)) { r.review = { keys: S.dueCards(x.no).filter(k => here(k.split('#')[0])), ans: {} }; S.save(); }
     if (!r.review.keys.length) return '<div class="col"><p>오늘 되짚을 문제가 없습니다. 바로 읽기로 넘어가세요.</p></div>';
     return '<div class="col"><p class="muted">책을 보지 않고 떠올리는 것만으로도 오래 기억됩니다. 틀려도 괜찮습니다. 틀린 문제는 내일 다시 나옵니다.</p><ol class="quiz">' + r.review.keys.map((k, n) => { const [id, i] = k.split('#'); return quizItem(n, LESSONS[id].quiz[+i], r.review.ans[k], 'rv', shuffle(LESSONS[id].quiz[+i].c.length, x.no * 7 + n), label(info(id)) + '에서 배운 것'); }).join('') + '</ol></div>';
   }
@@ -180,7 +191,7 @@
   function labHtml(L) {
     const pj = S.proj(L.practice.lab), v = pj.versions, c = v[pj.cur], on = online(), mk = busy && busy.key === 'make', two = lab.pair && v.length > 1;
     const fr = (o, t) => '<iframe title="' + t + '" sandbox="allow-scripts allow-forms allow-modals" srcdoc="' + esc(o.html) + '"></iframe>';
-    let h = '<header><span>실습장</span><small>' + (on ? '요리사: Claude 연결됨' : '요리사: 다른 AI를 빌려 씁니다') + '</small></header><div class="lab-in">';
+    let h = '<header><span>실습장</span><small>' + (on ? '요리사: ' + (ROOM ? '교실 AI' : 'Claude 연결됨') : '요리사: 다른 AI를 빌려 씁니다') + '</small></header><div class="lab-in">';
     h += '<textarea class="ask" id="lab-ask" aria-label="요리사에게 할 말" placeholder="요리사에게 할 말. 왼쪽의 주문칸에 넣기를 누르거나 직접 적으세요.">' + esc(lab.prompt) + '</textarea><div class="row tight">';
     h += on ? '<button type="button" class="btn main" data-a="make" ' + (mk ? 'disabled' : '') + '>' + icon('pot') + '시키기</button>' : '<button type="button" class="btn main" data-a="other">' + icon('copy') + '다른 AI에게 시키기</button><button type="button" class="btn small" data-a="sample">연습용 결과 넣기</button>';
     if (v.length) h += '<div class="seg" role="group" aria-label="만드는 방법"><button type="button" data-a="fresh" data-v="0" aria-pressed="' + !lab.fresh + '">지금 것 고치기</button><button type="button" data-a="fresh" data-v="1" aria-pressed="' + lab.fresh + '">처음부터 새로</button></div>';
@@ -315,8 +326,8 @@
   }
   const noDay = v => String(v.why).replace(info(v.lesson) ? /^(\d일째|작품)(에서는|에서|에는|에|의|,)?\s+/ : /^$/, '');
   function weekNote(w) { const d = S.s.weekly[w].data, ul = a => a.map(t => '- ' + t).join('\n'); return '---\n주차: ' + w + '\n날짜: ' + S.ymd(S.s.weekly[w].at) + '\n---\n\n# ' + w + '주차 돌아보기\n\n' + (d.raw ? d.raw + '\n' : d.summary + '\n\n## 잘한 점\n\n' + ul(d.strengths) + '\n\n## 한 번 더 볼 곳\n\n' + ul(d.weak.map(v => (info(v.lesson) ? '[[' + noteName(info(v.lesson)) + ']] ' : '') + noDay(v) + ' ' + v.how)) + '\n\n## 다음 주에 할 일\n\n' + ul(d.plan) + '\n\n> ' + d.message + '\n'); }
-  const allNotes = () => ALL.filter(x => has(x.id) && lessonOf(x.id) && lessonOf(x.id).feedbacks.length).map(x => ({ name: noteName(x), text: noteText(x) })).concat(Object.keys(S.s.weekly).map(w => ({ name: w + '주차 돌아보기', text: weekNote(w) })));
-  const syncNotes = () => S.server && S.notes(allNotes());
+  const allNotes = () => ALL.filter(x => here(x.id) && lessonOf(x.id) && lessonOf(x.id).feedbacks.length).map(x => ({ name: noteName(x), text: noteText(x) })).concat(Object.keys(S.s.weekly).map(w => ({ name: w + '주차 돌아보기', text: weekNote(w) })));
+  const syncNotes = () => S.server && !ROOM && S.notes(allNotes());
   function addFeedback(id, source, data) { const r = S.rec(id); r.feedbacks.push({ at: Date.now(), source, text: r.explain.trim(), data }); r.verdict = data.verdict || 'pass'; r.rewrite = false; r.thread = []; r.pop = true; lab.cerr = ''; complete(id); syncNotes(); }
   function complete(id) { // 코치 검사를 받는 순간 오늘 몫을 끝낸 것으로 적는다
     const x = info(id), r = S.rec(id), first = !r.done;
@@ -331,7 +342,7 @@
   }
 
   /* ---------- 코치 노트 ---------- */
-  const weekText = w => ALL.filter(x => x.w === w && lessonOf(x.id) && has(x.id) && (lessonOf(x.id).done || lessonOf(x.id).reached)).map(x => { const r = lessonOf(x.id), f = r.feedbacks[r.feedbacks.length - 1]; return '[' + x.id + ' ' + x.t + '] ' + (r.done ? '끝냄' : '하다가 멈춤') + ', ' + Math.round(r.sec / 60) + '분, 느낌: ' + (r.mood || '없음') + '\n확인 문제: ' + LESSONS[x.id].quiz.map((q, n) => { const a = r.quiz[n]; return (n + 1) + '번 ' + (a && a.ok ? a.picked.length + '번 만에' : '안 풂'); }).join(', ') + '\n내 설명: ' + (r.explain || '없음') + (f && f.data.scores ? '\n코치 점수(5점): 핵심 ' + f.data.scores.understand + ', 내 말 ' + f.data.scores.words + ', 실습 ' + f.data.scores.doing : '') + (f && f.data.fix ? '\n코치가 짚은 점: ' + f.data.fix : ''); }).join('\n\n');
+  const weekText = w => ALL.filter(x => x.w === w && lessonOf(x.id) && here(x.id) && (lessonOf(x.id).done || lessonOf(x.id).reached)).map(x => { const r = lessonOf(x.id), f = r.feedbacks[r.feedbacks.length - 1]; return '[' + x.id + ' ' + x.t + '] ' + (r.done ? '끝냄' : '하다가 멈춤') + ', ' + Math.round(r.sec / 60) + '분, 느낌: ' + (r.mood || '없음') + '\n확인 문제: ' + LESSONS[x.id].quiz.map((q, n) => { const a = r.quiz[n]; return (n + 1) + '번 ' + (a && a.ok ? a.picked.length + '번 만에' : '안 풂'); }).join(', ') + '\n내 설명: ' + (r.explain || '없음') + (f && f.data.scores ? '\n코치 점수(5점): 핵심 ' + f.data.scores.understand + ', 내 말 ' + f.data.scores.words + ', 실습 ' + f.data.scores.doing : '') + (f && f.data.fix ? '\n코치가 짚은 점: ' + f.data.fix : ''); }).join('\n\n');
   function chart(rows) {
     const W = 480, H = 230, L = 34, B = 38, n = rows.length, gap = (W - L - 14) / Math.max(n, 6), y = v => 14 + (H - B - 14) * (1 - v / 15);
     return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="코치 점수 흐름">' + [0, 5, 10, 15].map(v => '<path d="M' + L + ' ' + y(v) + 'H' + W + '" stroke="var(--line-2)"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>').join('') + rows.map((r, i) => { const x = L + gap * i + gap * .2, bw = gap * .6; return '<rect x="' + x + '" y="' + y(r.v) + '" width="' + bw + '" height="' + (y(0) - y(r.v)) + '" rx="3" fill="' + (r.again ? 'var(--red)' : 'var(--green)') + '"/><text x="' + (x + bw / 2) + '" y="' + (y(r.v) - 6) + '" text-anchor="middle" style="font-weight:700;fill:var(--ink)">' + r.v + '</text><text x="' + (x + bw / 2) + '" y="' + (H - 12) + '" text-anchor="middle">' + r.t + '</text>'; }).join('') + '</svg>';
@@ -339,7 +350,7 @@
   function pageNotes() {
     const L = ALL.filter(x => lessonOf(x.id) && lessonOf(x.id).feedbacks.length), rows = L.map(x => ({ x, f: lessonOf(x.id).feedbacks.slice(-1)[0] })).filter(o => o.f.data.scores).map(o => ({ t: o.x.id, v: o.f.data.scores.understand + o.f.data.scores.words + o.f.data.scores.doing, again: o.f.data.verdict === 'again' })).slice(-12);
     const weeks = [...new Set(L.map(x => x.w))];
-    let h = '<header class="page-h"><h1>코치 노트</h1><p>검사받은 글이 모두 여기 모입니다. 예전에 쓴 글을 보면 얼마나 늘었는지 알 수 있습니다.</p>' + (L.length ? '<div class="row" style="margin-top:.9rem"><button type="button" class="btn small" data-a="export-notes">' + icon('save') + '공부 일지 내려받기</button>' + (S.server ? '<span class="muted">앱 폴더의 학습기록 안 "공부 일지"에도 날마다 글 파일로 쌓입니다.</span>' : '') + '</div>' : '') + '</header>';
+    let h = '<header class="page-h"><h1>코치 노트</h1><p>검사받은 글이 모두 여기 모입니다. 예전에 쓴 글을 보면 얼마나 늘었는지 알 수 있습니다.</p>' + (L.length ? '<div class="row" style="margin-top:.9rem"><button type="button" class="btn small" data-a="export-notes">' + icon('save') + '공부 일지 내려받기</button>' + (S.server && !ROOM ? '<span class="muted">앱 폴더의 학습기록 안 "공부 일지"에도 날마다 글 파일로 쌓입니다.</span>' : '') + '</div>' : '') + '</header>';
     if (!L.length) return h + '<div class="sheet empty"><p>아직 검사받은 글이 없습니다. 한 장을 끝내면 코치의 빨간 글씨가 여기에 남습니다.</p><p style="margin-top:1rem"><a class="btn main" href="#/">오늘 한 장 펴기</a></p></div>';
     h += '<div class="cols"><div>' + [...L].reverse().map((x, i) => { const r = lessonOf(x.id); return '<details class="entry sheet" ' + (i ? '' : 'open') + '><summary>' + esc(nameOf(x)) + '<small class="num">' + dateK(S.ymd(r.feedbacks.slice(-1)[0].at)) + '</small></summary>' + graded(r.feedbacks.slice(-1)[0]) + (r.thread.length ? '<div class="pad" style="padding-top:0"><p><b>코치의 질문</b> ' + esc(r.feedbacks.slice(-1)[0].data.question) + '</p><div class="thread">' + r.thread.map(t => '<div class="' + t.w + '">' + esc(t.t) + '</div>').join('') + '</div></div>' : '') + '</details>'; }).join('') + '</div><div class="side">';
     if (rows.length) h += '<section class="sheet pad"><h2 style="font-size:1.15rem">점수 흐름</h2><p class="muted" style="font-size:.93rem;margin-bottom:.5rem">핵심, 내 말, 실습을 더한 점수입니다. 15점이 가장 높습니다.</p>' + chart(rows) + '</section>';
@@ -357,7 +368,7 @@
 
   /* ---------- 참고한 곳 ---------- */
   function pageRefs() {
-    const V = window.VIDEOS || {}, use = {}; ALL.forEach(x => has(x.id) && (LESSONS[x.id].ref || []).forEach(v => (use[v] = use[v] || []).push(x)));
+    const V = window.VIDEOS || {}, use = {}; ALL.forEach(x => has(x.id) && (card(x.id).ref || []).forEach(v => (use[v] = use[v] || []).push(x)));
     const by = {}; Object.keys(V).forEach(v => (by[V[v].c] = by[V[v].c] || []).push(v));
     return '<header class="page-h"><h1>참고한 곳</h1><p>이 과정의 글과 그림은 모두 새로 썼습니다. 무엇을 다룰지 정하고 빠진 것을 찾을 때 아래 공개 강의와 공식 문서의 도움을 받았습니다. 더 깊이 알고 싶으면 원래 강의를 보세요.</p></header><div class="set">' + Object.keys(by).map(c => '<section class="sheet pad"><h2>유튜브 ' + esc(c) + '</h2><ul class="vids">' + by[c].map(v => '<li>' + icon('video') + '<div><a href="https://www.youtube.com/watch?v=' + v + '" target="_blank" rel="noopener">' + esc(V[v].t) + '</a><br><small class="muted">' + (use[v] || []).map(x => '<a href="#/l/' + x.id + '">' + label(x) + '</a>').join(', ') + '</small></div></li>').join('') + '</ul></section>').join('') + '<section class="sheet pad"><h2>공식 문서와 기관</h2><ul class="vids">' + (window.DOCS || []).map(d => '<li>' + icon('book') + '<div><a href="' + d[1] + '" target="_blank" rel="noopener">' + esc(d[0]) + '</a></div></li>').join('') + '</ul><p class="muted" style="font-size:.95rem">도구의 화면과 요금은 자주 바뀝니다. 글과 다르면 공식 문서가 맞습니다.</p></section></div>';
   }
@@ -365,7 +376,7 @@
   /* ---------- 설정 ---------- */
   function pageSet() {
     const p = S.s.profile, u = S.s.ui, on = online(), ch = (a, v, cur, t) => '<button type="button" class="chip" data-a="' + a + '" data-v="' + v + '" aria-pressed="' + (cur === v) + '">' + t + '</button>';
-    return '<header class="page-h"><h1>설정</h1></header><div class="set"><section class="sheet pad"><h2>코치 연결</h2>' + (on ? '<div class="state">' + icon('check') + '<div><b>연결되었습니다.</b><br>이 컴퓨터의 Claude Code가 코치와 요리사를 맡습니다. 쓰는 만큼 내 Claude 이용 한도에서 빠집니다.</div></div>' : '<div class="state off">' + icon('warn') + '<div><b>연결되지 않았습니다.</b><br>' + (window.HANJANG_STATIC ? '홈페이지에서는 코치가 자동으로 연결되지 않습니다. 검사는 다른 AI에 복사해서 받거나 스스로 할 수 있습니다.' : S.server ? '이 컴퓨터에서 Claude Code를 찾지 못했습니다. 설치하고 로그인한 뒤 다시 켜 주세요.' : '폴더의 "시작하기"를 두 번 눌러 켜면 자동으로 연결됩니다. 지금처럼 열어도 공부는 할 수 있고, 검사는 다른 AI에 복사해서 받거나 스스로 할 수 있습니다.') + '</div></div>') + '<fieldset class="field"><legend style="font-weight:800;margin-bottom:.45rem">코치의 말투</legend><div class="chips">' + ch('tone', 'warm', p.tone, '다정하게') + ch('tone', 'plain', p.tone, '담백하게') + ch('tone', 'strict', p.tone, '꼼꼼하게') + '</div></fieldset><fieldset class="field"><legend style="font-weight:800;margin-bottom:.45rem">코치의 속도</legend><div class="chips">' + ch('model', 'sonnet', u.model, '보통 (Sonnet)') + ch('model', 'opus', u.model, '느리지만 깊게 (Opus)') + '</div></fieldset></section><section class="sheet pad"><h2>화면과 소리</h2><fieldset class="field"><legend style="font-weight:800;margin-bottom:.45rem">화면</legend><div class="chips">' + ch('theme', 'paper', u.theme, '흰 종이') + ch('theme', 'board', u.theme, '칠판') + '</div></fieldset><fieldset class="field"><legend style="font-weight:800;margin-bottom:.45rem">읽어 주는 빠르기</legend><div class="chips">' + ch('rate', '0.8', String(u.rate), '천천히') + ch('rate', '0.95', String(u.rate), '보통') + ch('rate', '1.15', String(u.rate), '빠르게') + '</div></fieldset></section><section class="sheet pad"><h2>나와 공부 계획</h2><label class="field"><span>이름</span><input data-in="name" maxlength="12" value="' + esc(p.name) + '"></label><label class="field"><span>만들어 보고 싶은 것</span><input data-in="dream" maxlength="60" value="' + esc(p.dream) + '"></label><fieldset class="field"><legend style="font-weight:800;margin-bottom:.45rem">공부할 요일</legend><div class="chips">' + [1, 2, 3, 4, 5, 6, 0].map(d => '<button type="button" class="chip" data-a="day" data-v="' + d + '" aria-pressed="' + p.days.includes(d) + '">' + DAYN[d] + '</button>').join('') + '</div><p class="muted" style="margin-top:.5rem;font-size:.95rem">' + endLine() + '</p></fieldset></section><section class="sheet pad" ' + (TRIAL ? 'hidden' : '') + '><h2>장 여는 차례</h2><div class="chips">' + ch('free', '0', u.free ? '1' : '0', '한 장씩 차례로') + ch('free', '1', u.free ? '1' : '0', '모두 열어 두기') + '</div><p class="muted" style="font-size:.95rem">처음 배울 때는 한 장씩 차례로를 권합니다. 모두 열어 두어도 도장은 코치 검사를 받아야 찍힙니다.</p></section><section class="sheet pad"><h2>학습 기록</h2><p>' + (S.server ? '기록은 앱 폴더 안의 "학습기록" 폴더에 자동으로 저장됩니다. 폴더를 통째로 옮기면 다른 컴퓨터에서도 이어서 할 수 있습니다. 그 안의 "공부 일지"는 메모장이나 옵시디언으로 열어 볼 수 있습니다.' : '기록은 지금 쓰는 브라우저 안에만 있습니다. 다른 컴퓨터로 옮기거나 브라우저 기록을 지우기 전에 꼭 내보내 두세요.') + '</p><div class="row"><button type="button" class="btn small" data-a="export">' + icon('save') + '기록 내보내기</button><label class="btn small">' + icon('up') + '기록 가져오기<input type="file" accept=".json,application/json" class="sr" data-in="import"></label><button type="button" class="btn small plain" data-a="reset">처음부터 다시 하기</button></div></section></div>';
+    return '<header class="page-h"><h1>설정</h1></header><div class="set"><section class="sheet pad"><h2>코치 연결</h2>' + (ROOM ? ROOM.coachBox(on) : on ? '<div class="state">' + icon('check') + '<div><b>연결되었습니다.</b><br>이 컴퓨터의 Claude Code가 코치와 요리사를 맡습니다. 쓰는 만큼 내 Claude 이용 한도에서 빠집니다.</div></div>' : '<div class="state off">' + icon('warn') + '<div><b>연결되지 않았습니다.</b><br>' + (window.HANJANG_STATIC ? '홈페이지에서는 코치가 자동으로 연결되지 않습니다. 검사는 다른 AI에 복사해서 받거나 스스로 할 수 있습니다.' : S.server ? '이 컴퓨터에서 Claude Code를 찾지 못했습니다. 설치하고 로그인한 뒤 다시 켜 주세요.' : '폴더의 "시작하기"를 두 번 눌러 켜면 자동으로 연결됩니다. 지금처럼 열어도 공부는 할 수 있고, 검사는 다른 AI에 복사해서 받거나 스스로 할 수 있습니다.') + '</div></div>') + '<fieldset class="field"><legend style="font-weight:800;margin-bottom:.45rem">코치의 말투</legend><div class="chips">' + ch('tone', 'warm', p.tone, '다정하게') + ch('tone', 'plain', p.tone, '담백하게') + ch('tone', 'strict', p.tone, '꼼꼼하게') + '</div></fieldset>' + (ROOM ? '' : '<fieldset class="field"><legend style="font-weight:800;margin-bottom:.45rem">코치의 속도</legend><div class="chips">' + ch('model', 'sonnet', u.model, '보통 (Sonnet)') + ch('model', 'opus', u.model, '느리지만 깊게 (Opus)') + '</div></fieldset>') + '</section>' + (ROOM ? ROOM.meBox() : '') + '<section class="sheet pad"><h2>화면과 소리</h2><fieldset class="field"><legend style="font-weight:800;margin-bottom:.45rem">화면</legend><div class="chips">' + ch('theme', 'paper', u.theme, '흰 종이') + ch('theme', 'board', u.theme, '칠판') + '</div></fieldset><fieldset class="field"><legend style="font-weight:800;margin-bottom:.45rem">읽어 주는 빠르기</legend><div class="chips">' + ch('rate', '0.8', String(u.rate), '천천히') + ch('rate', '0.95', String(u.rate), '보통') + ch('rate', '1.15', String(u.rate), '빠르게') + '</div></fieldset></section><section class="sheet pad"><h2>나와 공부 계획</h2><label class="field"><span>이름</span><input data-in="name" maxlength="12" value="' + esc(p.name) + '"></label><label class="field"><span>만들어 보고 싶은 것</span><input data-in="dream" maxlength="60" value="' + esc(p.dream) + '"></label><fieldset class="field"><legend style="font-weight:800;margin-bottom:.45rem">공부할 요일</legend><div class="chips">' + [1, 2, 3, 4, 5, 6, 0].map(d => '<button type="button" class="chip" data-a="day" data-v="' + d + '" aria-pressed="' + p.days.includes(d) + '">' + DAYN[d] + '</button>').join('') + '</div><p class="muted" style="margin-top:.5rem;font-size:.95rem">' + endLine() + '</p></fieldset></section><section class="sheet pad" ' + (TRIAL ? 'hidden' : '') + '><h2>장 여는 차례</h2><div class="chips">' + ch('free', '0', u.free ? '1' : '0', '한 장씩 차례로') + ch('free', '1', u.free ? '1' : '0', '모두 열어 두기') + '</div><p class="muted" style="font-size:.95rem">처음 배울 때는 한 장씩 차례로를 권합니다. 모두 열어 두어도 도장은 코치 검사를 받아야 찍힙니다.' + (ROOM ? ' 한 번 연 장은 그만두고 환불받을 때 쓴 것으로 셈합니다.' : '') + '</p></section><section class="sheet pad"><h2>학습 기록</h2><p>' + (ROOM ? '기록은 교실에 자동으로 저장됩니다. 휴대폰이나 다른 컴퓨터로 들어와도 하던 곳부터 이어집니다. 내 컴퓨터에도 남기고 싶으면 내보내기를 누르세요.' : S.server ? '기록은 앱 폴더 안의 "학습기록" 폴더에 자동으로 저장됩니다. 폴더를 통째로 옮기면 다른 컴퓨터에서도 이어서 할 수 있습니다. 그 안의 "공부 일지"는 메모장이나 옵시디언으로 열어 볼 수 있습니다.' : '기록은 지금 쓰는 브라우저 안에만 있습니다. 다른 컴퓨터로 옮기거나 브라우저 기록을 지우기 전에 꼭 내보내 두세요.') + '</p><div class="row"><button type="button" class="btn small" data-a="export">' + icon('save') + '기록 내보내기</button><label class="btn small">' + icon('up') + '기록 가져오기<input type="file" accept=".json,application/json" class="sr" data-in="import"></label><button type="button" class="btn small plain" data-a="reset">처음부터 다시 하기</button></div></section></div>';
   }
 
   /* ---------- 화면 바꾸기 ---------- */
@@ -458,7 +469,7 @@
     'askq-go': async () => { const t = $('#askq').value.trim(); if (t.length < 2) return toast('궁금한 것을 한 줄 적어 주세요.'); const text = askText(cur.id, t); if (!online()) return copy(COACH.base + '\n\n' + COACH.ask.replace(/- (answer|like|where|try): /g, '- ') + '\n\n' + text); if (busy) return toast('앞의 일이 끝나면 다시 눌러 주세요.'); startWait('ask'); $('#askq-out').innerHTML = waitBox('ask', '코치가 답을 쓰는 중입니다.', '10초에서 30초쯤 걸립니다.'); try { const d = await ask('ask', text); endWait(); const o = $('#askq-out'); if (o) o.innerHTML = '<div class="fb"><p>' + esc(d.answer) + '</p>' + (d.like ? '<p class="tip"><b style="display:inline">식당에 빗대면</b> ' + esc(d.like) + '</p>' : '') + (d.where ? '<p class="muted">' + esc(d.where) + '</p>' : '') + (d.try ? '<section><h3>지금 확인해 보기</h3><p>' + esc(d.try) + '</p></section>' : '') + '</div>'; } catch (e) { endWait(); const o = $('#askq-out'); if (o) o.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; } },
     'copy-text': t => copy(t.dataset.t),
     free: t => { S.s.ui.free = t.dataset.v === '1'; S.save(); keep(); },
-    look: () => { keepHello(); S.s.ui.free = true; S.s.startedAt = S.ymd(); S.save(); location.hash = '#/map'; go(); },
+    look: () => { keepHello(); if (!ROOM) S.s.ui.free = true; S.s.startedAt = S.ymd(); S.save(); location.hash = '#/map'; go(); },
     'use-say': t => { lab.prompt = t.dataset.s; lab.fresh = false; $('#dlg').close(); toLab(); },
     /* 코치 */
     mood: t => { const r = rec(), e = $('#explain'); if (e) r.explain = e.value; r.mood = t.dataset.v; S.save(); keep(); },
@@ -476,6 +487,7 @@
     'export-notes': () => { const n = allNotes(); if (!n.length) return toast('아직 일지가 없습니다. 한 장을 끝내면 생깁니다.'); download('하루한장_공부일지_' + S.ymd() + '.md', n.map(o => o.text.replace(/^---\n[\s\S]*?\n---\n\n/, '')).join('\n\n---\n\n'), 'text/markdown'); toast('다운로드 폴더에 저장했습니다.'); },
     export: () => download('하루한장_학습기록_' + S.ymd() + '.json', JSON.stringify(S.s, null, 1), 'application/json'),
     reset: () => modal('<h2>처음부터 다시 할까요?</h2><p>출석부, 안내장, 코치 노트가 모두 지워집니다. 되돌릴 수 없으니 먼저 기록을 내보내 두는 것이 좋습니다.</p><div class="row" style="justify-content:flex-end"><button type="button" class="btn small" data-a="export">먼저 내보내기</button><button type="button" class="btn small" data-a="close">그만두기</button><button type="button" class="btn small main" data-a="reset-go">모두 지우기</button></div>'),
+    again: () => go(), leave: () => ROOM.leave(),
     'reset-go': () => { S.reset(); $('#dlg').close(); applyUi(); location.hash = '#/'; go(); }
   };
   function refocus(q) { const e = $(q); if (e) e.focus({ preventScroll: true }); else { const b = $('[data-a="go-next"]:not([disabled])'); if (b) b.focus({ preventScroll: true }); } }
@@ -496,7 +508,7 @@
     const t = e.target;
     if (t.dataset.a === 'check') { rec().checks[t.dataset.n] = t.checked; t.closest('li').classList.toggle('ok', t.checked); S.save(); }
     if (t.dataset.a === 'ptick') { rec().memo[t.dataset.k] = t.checked; S.save(); }
-    if (t.dataset.in === 'import' && t.files[0]) t.files[0].text().then(x => { S.replace(JSON.parse(x)); applyUi(); toast('기록을 가져왔습니다.'); location.hash = '#/'; go(); }).catch(() => toast('학습 기록 파일이 아닙니다.'));
+    if (t.dataset.in === 'import' && t.files[0]) t.files[0].text().then(x => { S.replace(JSON.parse(x)); applyUi(); toast('기록을 가져왔습니다.'); location.hash = '#/'; if (ROOM) ROOM.fill().then(go); else go(); }).catch(() => toast('학습 기록 파일이 아닙니다.'));
   });
   document.addEventListener('input', e => {
     const t = e.target, k = t.dataset && t.dataset.in;
@@ -511,8 +523,8 @@
   addEventListener('beforeunload', () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); if (lt) S.save(); });
   setInterval(() => { if (cur && cur.step !== 'end' && !document.hidden) { const r = lessonOf(cur.id); if (r && !r.done) { r.sec += 15; S.save(); } } }, 15000);
 
-  S.load(); applyUi(); go();
-  S.connect().then(h => { applyUi(); if (h) { route(); syncNotes(); } });
+  if (ROOM) ROOM.start({ go, keep, toast, modal, applyUi });
+  else { S.load(); applyUi(); go(); S.connect().then(h => { applyUi(); if (h) { route(); syncNotes(); } }); }
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
   window.HANJANG = { reviewText, parseCopied, extractHtml, markText, streak };
 })();
