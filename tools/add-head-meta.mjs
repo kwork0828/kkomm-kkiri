@@ -4,7 +4,7 @@ const SITE = 'https://kkoomkiri.com';
 const pages = {
   'index.html': { path: '/', desc: null },
   'free-course.html': { path: '/free-course.html', desc: '가입·결제 없이 하루 한 미션으로 AI를 익히는 그린 AI 30일 챌린지. 예제를 따라 하며 바로 쓸 결과물을 만들어 보세요.' },
-  'paid-course.html': { path: '/paid-course.html', desc: '내 업무 양식으로 AI 자동화를 완성하는 12강 정규과정, 꿈끼리AI 업무자동화 실전반.' },
+  'paid-course.html': { path: '/paid-course.html', desc: '코딩을 모르는 분을 위한 12주 과정, 꿈끼리AI 하루 한 장 바이브코딩.' },
   'classroom.html': { path: '/classroom.html', desc: '내가 듣는 꿈끼리AI 강의와 진도를 이어서 볼 수 있어요.' },
   'lesson.html': { path: '/lesson.html', desc: '꿈끼리AI 실습 강의. 화면을 보며 따라 하는 실무 AI.' },
   'assessment.html': { path: '/assessment.html', desc: null },
