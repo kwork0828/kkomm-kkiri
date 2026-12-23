@@ -3,3 +3,8 @@
 /* plans */
 .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.plan-grid.four{grid-template-columns:1fr 1fr}.plan-grid.four>div{border-top:1px solid var(--line);padding-top:10px}.plan-grid.four p{margin:4px 0 0;font-size:14px}.plan{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;background:#fff}.plan-pick{border-color:#2a6a56;box-shadow:0 0 0 2px #d9f99c inset}.plan h3{margin:0;font-size:22px}.plan .btn{margin-top:auto;text-align:center}.plan .plain-list{margin:6px 0 12px}@media(max-width:700px){.plan-grid,.plan-grid.four{grid-template-columns:1fr}}
 .plan .tag{align-self:flex-start}
+/* 환불표 */
+.rf{width:100%;margin:10px 0 12px;border-collapse:collapse;font-size:16px}
+.rf th,.rf td{padding:12px 8px;border-bottom:1px solid var(--k-line);text-align:right;white-space:nowrap}
+.rf th:first-child{text-align:left}.rf thead th{font-size:15px;color:var(--k-sub)}.rf small{font-size:14px;font-weight:500;color:var(--k-sub)}
+@media(max-width:359px){.rf{font-size:15px}.rf th,.rf td{padding:10px 3px}.rf small{display:block}}
