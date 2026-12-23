@@ -192,7 +192,7 @@
     const pj = S.proj(L.practice.lab), v = pj.versions, c = v[pj.cur], on = online(), mk = busy && busy.key === 'make', two = lab.pair && v.length > 1;
     const fr = (o, t) => '<iframe title="' + t + '" sandbox="allow-scripts allow-forms allow-modals" srcdoc="' + esc(o.html) + '"></iframe>';
     let h = '<header><span>실습장</span><small>' + (on ? '요리사: ' + (ROOM ? '교실 AI' : 'Claude 연결됨') : '요리사: 다른 AI를 빌려 씁니다') + '</small></header><div class="lab-in">';
-    h += '<textarea class="ask" id="lab-ask" aria-label="요리사에게 할 말" placeholder="요리사에게 할 말. 왼쪽의 주문칸에 넣기를 누르거나 직접 적으세요.">' + esc(lab.prompt) + '</textarea><div class="row tight">';
+    h += '<textarea class="ask" id="lab-ask" aria-label="요리사에게 할 말" placeholder="요리사에게 할 말. 주문칸에 넣기 단추를 누르거나 직접 적으세요.">' + esc(lab.prompt) + '</textarea><div class="row tight">';
     h += on ? '<button type="button" class="btn main" data-a="make" ' + (mk ? 'disabled' : '') + '>' + icon('pot') + '시키기</button>' : '<button type="button" class="btn main" data-a="other">' + icon('copy') + '다른 AI에게 시키기</button><button type="button" class="btn small" data-a="sample">연습용 결과 넣기</button>';
     if (v.length) h += '<div class="seg" role="group" aria-label="만드는 방법"><button type="button" data-a="fresh" data-v="0" aria-pressed="' + !lab.fresh + '">지금 것 고치기</button><button type="button" data-a="fresh" data-v="1" aria-pressed="' + lab.fresh + '">처음부터 새로</button></div>';
     h += '</div>';
