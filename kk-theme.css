@@ -2,7 +2,7 @@
    기준: /about 시안. 색·글자·간격·버튼은 아래 토큰만 고치면 모든 페이지에 같이 적용된다. */
 :root{
   /* 색 */
-  --k-ink:#13201a;--k-sub:#4d5a53;--k-green:#1d5544;--k-deep:#0f1f1a;--k-lime:#c8f06a;--k-lime2:#e9fbbf;--k-bg:#f6f7f4;--k-line:#e0e5dc;--k-on-dark:#cfd8d2;
+  --k-ink:#13201a;--k-sub:#4d5a53;--k-green:#1d5544;--k-deep:#0f1f1a;--k-lime:#c8f06a;--k-lime2:#e9fbbf;--k-bg:#f6f7f4;--k-line:#e0e5dc;--k-on-dark:#cfd8d2;--k-red:#b3341f;
   /* 글자: 가장 작은 글자 14px, 본문 17px */
   --fs-cap:14px;--fs-sm:15px;--fs-body:17px;--fs-lead:clamp(17px,1.6vw,20px);--fs-h3:clamp(21px,2.1vw,26px);--fs-h2:clamp(27px,4vw,44px);--fs-h1:clamp(35px,6.2vw,72px);
   /* 간격 */
@@ -20,11 +20,13 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Ne
 .kk-logo{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:900;font-size:24px;color:var(--k-ink);text-decoration:none;letter-spacing:-.04em;flex:none}
 .kk-logo img{width:36px;height:36px}.kk-logo b{color:var(--k-green);margin-left:-6px}
 .kk-logo small{font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--k-sub)}
-.kk-menu{display:flex;gap:clamp(12px,1.7vw,28px);margin:0 auto}
+.kk-menu{display:flex;gap:clamp(12px,1.4vw,24px);margin:0 auto}
 .kk-menu a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:var(--k-ink);text-decoration:none;white-space:nowrap}
 .kk-menu a:hover{color:var(--k-green);text-decoration:none}
 .kk-menu a[aria-current=page]{color:var(--k-green);font-weight:800;box-shadow:inset 0 -2px 0 var(--k-green)}
 .kk-actions{display:flex;gap:8px;flex:none}
+/* 로그인한 사람에게만(kk-in), 안 한 사람에게만(kk-out) 보이는 것. member.js가 html에 data-member를 붙인다 */
+html:not([data-member]) .kk-in,html[data-member] .kk-out{display:none!important}
 
 /* 버튼: 홈(.kk-pill) · 소개(.cd-btn) · 가격 카드(.h-btn) 모두 같은 모양 */
 .kk-pill,.cd-btn,.h-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--btn-h);padding:10px 26px;border-radius:var(--r-pill);border:1.5px solid var(--k-ink);background:#fff;color:var(--k-ink);font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.02em;text-align:center;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
@@ -36,7 +38,8 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Ne
 .kk-pill.lime:hover,.cd-btn.lime:hover{background:#fff;border-color:#fff}
 .kk-pill.line-light,.cd-contact .cd-btn:not(.lime){background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
 .kk-pill.line-light:hover,.cd-contact .cd-btn:not(.lime):hover{background:rgba(255,255,255,.12)}
-.kk-pill.sm{min-height:var(--btn-h-sm);padding:6px 18px;font-size:15px}
+.kk-pill.sm{min-height:var(--btn-h-sm);padding:6px 16px;font-size:15px}
+@media(min-width:761px){.kk-pill.kk-log{padding-inline:10px;border-color:transparent;background:none;font-size:16px}.kk-pill.kk-log:hover{background:var(--k-lime2)}}
 
 /* 공통 조각 */
 .k-eye{display:inline-block;margin:0;padding:7px 14px;border-radius:var(--r-pill);background:var(--k-lime2);color:var(--k-green);font-size:var(--fs-cap);font-weight:800;line-height:1.4}
@@ -51,13 +54,14 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Ne
 .kk-burger nav{position:absolute;left:0;right:0;top:100%;background:#fff;padding:8px var(--gutter) 24px;box-shadow:0 20px 30px rgba(15,31,26,.1);display:grid;gap:0;max-height:calc(100svh - 100px);overflow:auto}
 .kk-burger nav a{display:flex;align-items:center;min-height:52px;padding:0 2px;font-size:17px;font-weight:700;color:var(--k-ink);text-decoration:none;border-bottom:1px solid var(--k-line)}
 .kk-burger nav a[aria-current=page]{color:var(--k-green)}
-@media(max-width:1240px){.kk-menu{display:none}.kk-actions .kk-pill:not(.black){display:none}.kk-burger{display:block;margin-left:0}.kk-actions{margin-left:auto}}
+@media(max-width:1379px){.kk-actions .ask{display:none}}
+@media(max-width:1240px){.kk-menu{display:none}.kk-burger{display:block;margin-left:0}.kk-actions{margin-left:auto}}
 /* 모바일: 첫 줄(로고·버튼)은 스크롤하면 올라가고, 메뉴 줄 44px만 위에 남는다 */
 @media(max-width:760px){
   .kk-header{top:-56px}
   .kk-header-in{height:auto;display:grid;grid-template-columns:1fr auto auto;grid-template-rows:56px 44px;align-items:center;gap:0 8px;padding:0 20px}
   .kk-logo{grid-column:1;grid-row:1;min-width:0;font-size:21px;gap:7px}.kk-logo img{width:30px;height:30px}.kk-logo b{margin-left:-4px}.kk-logo small{display:none}
-  .kk-actions{grid-column:2;grid-row:1;margin-left:0}.kk-burger{grid-column:3;grid-row:1}
+  .kk-actions{grid-column:2;grid-row:1;margin-left:0}.kk-actions .black.kk-out{display:none}.kk-burger{grid-column:3;grid-row:1}
   .kk-menu{display:flex;grid-column:1/-1;grid-row:2;margin:0 -20px;padding:0 44px 0 20px;gap:20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
   .kk-menu::-webkit-scrollbar{display:none}
   .kk-menu a{flex:none;font-size:15px;min-width:44px;justify-content:center}

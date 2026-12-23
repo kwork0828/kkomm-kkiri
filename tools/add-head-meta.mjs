@@ -4,12 +4,15 @@ const SITE = 'https://connectdream.kr';
 const pages = {
   'index.html': { path: '/', desc: null },
   'free-course.html': { path: '/free-course.html', desc: '가입·결제 없이 하루 한 미션으로 AI를 익히는 그린 AI 30일 챌린지. 예제를 따라 하며 바로 쓸 결과물을 만들어 보세요.' },
-  'paid-course.html': { path: '/paid-course.html', desc: '내 업무 양식으로 AI 자동화를 완성하는 12강 정규과정, 꿈끼리AI 업무자동화 실전반.' },
+  'paid-course.html': { path: '/paid-course.html', desc: '코딩을 모르는 분을 위한 12주 과정입니다. 하루 한 장, 글과 그림으로 배우고 AI에게 말로 시켜 홈페이지, 모임 방명록, AI 비서까지 직접 만듭니다.' },
   'classroom.html': { path: '/classroom.html', desc: '내가 듣는 꿈끼리AI 강의와 진도를 이어서 볼 수 있어요.' },
   'lesson.html': { path: '/lesson.html', desc: '꿈끼리AI 실습 강의. 화면을 보며 따라 하는 실무 AI.' },
   'assessment.html': { path: '/assessment.html', desc: null },
   'notices.html': { path: '/notices.html', desc: null },
   'refund.html': { path: '/refund.html', desc: null },
+  'login.html': { path: '/login.html', desc: null },
+  'terms.html': { path: '/terms.html', desc: null },
+  'privacy.html': { path: '/privacy.html', desc: null },
   'challenge.html': { path: '/challenge.html', desc: '그린 AI 7일 챌린지. 하루 한 미션으로 AI 실습을 시작해요.' },
 };
 const ld = {

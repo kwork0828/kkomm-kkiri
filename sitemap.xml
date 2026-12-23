@@ -10,5 +10,8 @@
   <url><loc>https://connectdream.kr/challenge</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://connectdream.kr/links</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://connectdream.kr/refund</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://connectdream.kr/terms</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://connectdream.kr/privacy</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://connectdream.kr/login</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://connectdream.kr/solutions</loc></url>
 </urlset>

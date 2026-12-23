@@ -12,7 +12,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.searchParams.has('state')) return; // state는 카카오·네이버·구글에서 돌아온 주소에 붙는다. 한 번만 쓰는 글자라 담아 두지 않는다
   e.respondWith(
     fetch(req)
       .then((res) => {
