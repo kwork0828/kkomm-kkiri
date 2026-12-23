@@ -21,6 +21,7 @@
 - 커넥트드림 소개: https://connectdream.kr/about
 - 무료 30일 챌린지: https://connectdream.kr/free-course
 - 하루 한 장 바이브코딩 (유료 과정, 12주 72장): https://connectdream.kr/paid-course
+- AI·AX 자동화 (유료 과정, 5주 15강, 1기 준비 중): https://connectdream.kr/ax-course
 - 12문항 AI 활용 수준진단: https://connectdream.kr/assessment
 - AI/AX 솔루션 (기업 컨설팅·구축): https://connectdream.kr/solutions
 - 새벽 3시 생존 체크리스트 (무료 PDF): https://connectdream.kr/3am
@@ -67,6 +68,16 @@
 - 10주: 우리 가게 운영 점검표 (시험, 백업, 비용)
 - 11주: 내 일을 돕는 AI 비서 (AI 비서 만들기(에이전트))
 - 12주: 실제로 쓰는 나만의 앱 (졸업 작품)
+
+## 유료 과정: AI·AX 자동화 (1기 준비 중)
+
+- 소개: 코딩을 모르는 직장인과 사장님이 매주 하는 일 하나를 골라 어사이드와 클로드에게 맡기고, 확인하고, 정한 시간에 돌아가게 만드는 과정입니다.
+- 기간: 5주 15강, 약 12시간. 한 강에 40~60분 (따라 하기 포함)
+- 형식: 글, 그림, 눌러 보는 연습으로 된 온라인 교재 (영상 강의 없음)
+- 5주 차례: 고르기, 알려 주기, 확인하기, 굳히기, 맡겨 두기
+- 원칙: 실습은 지어낸 회사의 자료로 하고, 보내기·지우기·결제는 사람이 누름
+- 수강료와 개강일: 확정 중
+- 무료로 볼 수 있는 강: https://connectdream.kr/ax/ (1강, 2강)
 
 ## 자주 묻는 질문
 
