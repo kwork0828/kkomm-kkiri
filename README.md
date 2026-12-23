@@ -28,8 +28,9 @@ git pull            # 이미 받아둔 경우 최신으로 맞추기
 | `brand-config.js` | 인포크·유튜브·문의·모집/판매 링크 설정 |
 | `free-course.html`, `paid-course.html`, `lesson.html` | 무료 30일 챌린지, 유료 12주 과정 안내, 강의 상세 |
 | `login.html`, `apply.html`, `classroom.html` | 로그인과 회원가입, 수강 신청(결제하러 가기), 내 강의(진도, 취소·환불 신청, 탈퇴) |
-| `member.js`, `member-page.js`, `member.css` | 위 세 화면과 머리글의 로그인 표시. 회원 정보는 여기에 저장하지 않고 교실 서버에 물어봄 |
-| `member-demo.js` | 미리보기 주소(`*.pages.dev`)에서 교실 서버에 닿지 않을 때만 쓰는 흉내. 적은 내용은 그 창 안에만 남음 |
+| `member.js` | 모든 페이지의 머리에서 읽는 바탕. 머리글의 로그인 표시, 교실 서버에 물어보기. 회원 정보는 여기에 저장하지 않음 |
+| `member-form.js` | 세 화면이 함께 쓰는 것. 적는 칸, 카카오·네이버·구글로 다녀오는 길 |
+| `login-page.js`, `member-page.js`, `member.css` | 로그인 화면(로그인, 회원가입, 아이디 찾기, 비밀번호 찾기, 새 비밀번호), 수강 신청과 내 강의 화면, 세 화면의 모양 |
 | `terms.html`, `privacy.html` | 이용약관, 개인정보처리방침 |
 | `academy-data.js`, `academy.js`, `academy.css`, `academy-videos.js` | 강의 원고 데이터, 검색·진도, 강의별 유튜브 ID |
 | `img/` | 유료 과정 그림과 교재 화면, 공유 미리보기 이미지 |
@@ -56,7 +57,9 @@ git pull            # 이미 받아둔 경우 최신으로 맞추기
 ```
 
 - 이 저장소는 파일만 올려 두는 곳이라 누가 회원인지 알 수 없습니다. 회원 장부와 72장 본문은 수강생 교실(`https://haru.kkoomkiri.com`)에 있고, 화면은 `member.js`가 교실의 `/site/...`에 물어봐서 그립니다. 교실 코드는 비공개 저장소 `daily-vibecoding`의 `classroom` 폴더에 있습니다.
-- 이 브라우저에는 로그인 표시와 이름만 남습니다(`localStorage`의 `kk-member`). 교실로 갈 때는 한 번만 쓰고 1분이면 없어지는 표를 받아서 다시 로그인하지 않습니다.
+- 로그인하는 방법은 넷입니다. 이메일과 비밀번호, 카카오, 네이버, 구글. 소셜 단추는 교실이 알려 주는 것만 나옵니다(열쇠가 있고 선생님 방의 설정에서 켠 것). 열쇠를 받고 넣는 법은 교실의 `classroom/README.md`에 있습니다. 아직 켜지 않은 방법은 `login?try=naver`처럼 열어 시험합니다.
+- 카카오, 네이버, 구글에 적어 둔 돌아올 주소는 `https://connectdream.kr/login` 하나입니다. `login.html`의 주소를 바꾸면 세 곳을 모두 고쳐야 합니다. 단추의 색, 글, 로고는 세 회사가 정해 둔 것이라 바꾸지 않습니다.
+- 이 브라우저에는 로그인 표시와 이름만 남습니다(`localStorage`의 `kk-member`. "자동 로그인"을 끄면 `sessionStorage`). 마지막에 로그인한 방법(`kk-way`)과 켜져 있는 방법(`kk-ways`)도 단추를 그리려고 적어 둡니다. 교실로 갈 때는 한 번만 쓰고 1분이면 없어지는 표를 받아서 다시 로그인하지 않습니다.
 - 로그인 전에만 보일 것은 `class="kk-out"`, 로그인한 뒤에만 보일 것은 `class="kk-in"`을 붙입니다.
 - 이 컴퓨터에서 처음부터 끝까지 눌러 보려면 두 저장소를 나란히 두고 `daily-vibecoding` 폴더에서 `node classroom/test.mjs --show --site ../kkomm-kkiri`를 돌립니다. 시험용 결제 화면까지 나옵니다.
 - 모으는 정보, 지우는 때, 맡기는 곳을 바꾸면 `privacy.html`과 가입 화면의 안내, 교실의 정리 규칙을 함께 고칩니다.
