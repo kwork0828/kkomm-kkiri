@@ -272,7 +272,7 @@
     const d = lessonOf(y.id).feedbacks.slice(-1)[0].data;
     return '[지난번 ' + label(y) + ' "' + y.t + '" 검사 때 코치가 남긴 말]\n짚은 점: ' + v(d.fix) + '\n해 볼 일: ' + v(d.next) + '\n코치의 질문: ' + v(d.question);
   }
-  function reviewText(id) { // 코치에게 보내는 기록
+  function reviewText(id) { // 코치에게 보내는 기록. 이름은 넣지 않는다(개인정보처리방침에 그렇게 적었다)
     const x = info(id), L = LESSONS[id], r = S.rec(id), E = L.explain, p = S.s.profile;
     const pj = L.practice.lab ? S.proj(L.practice.lab) : null, mine = pj ? pj.versions.filter(v => v.lesson === id) : [];
     const memo = L.practice.steps.filter(s => s.memo && r.memo[s.memo.k]).map(s => '- ' + s.memo.l + ': ' + r.memo[s.memo.k]);
@@ -280,7 +280,7 @@
       '[핵심]\n' + E.points.map((t, i) => (i + 1) + '. ' + t).join('\n'),
       '[자주 하는 오해]\n' + E.miss.map(t => '- ' + t).join('\n'),
       '[모범 설명: 견주어 보는 용도입니다. 배우는 분에게 그대로 보여 주지 마세요]\n' + E.model,
-      '[배우는 분] 이름 ' + (p.name || '없음') + ', 컴퓨터: ' + { first: '아직 낯섦', some: '문서와 인터넷 정도', ok: '웬만큼 혼자 함' }[p.level] + (p.dream ? ', 만들고 싶은 것: ' + p.dream : ''),
+      '[배우는 분] 컴퓨터: ' + { first: '아직 낯섦', some: '문서와 인터넷 정도', ok: '웬만큼 혼자 함' }[p.level] + (p.dream ? ', 만들고 싶은 것: ' + p.dream : ''),
       '[확인 문제] ' + L.quiz.map((q, n) => { const a = r.quiz[n]; return (n + 1) + '번 ' + (!a || !a.ok ? '안 풂' : a.picked.length === 1 ? '한 번에 맞힘' : a.picked.length + '번 만에 맞힘'); }).join(', '),
       '[실습 기록] 표시한 단계 ' + Object.values(r.checks).filter(Boolean).length + '/' + L.practice.steps.length + (mine.length ? '\nAI에게 한 부탁:\n' + mine.map(v => '- ' + (v.prompt || '(연습용 결과를 넣어 봄)').replace(/\n/g, ' / ')).join('\n') : '') + (memo.length ? '\n적어 둔 것:\n' + memo.join('\n') : ''),
       '[오늘의 느낌] ' + (r.mood || '고르지 않음'), lastWord(id),
@@ -480,7 +480,7 @@
     'rewrite-ex': () => { rec().rewrite = true; keep(); const e = $('#explain'); if (e) e.focus(); },
     reply: async () => { const r = rec(), id = cur.id, t = $('#reply').value.trim(); if (t.length < 2) return toast('답을 적어 주세요.'); const f = r.feedbacks[r.feedbacks.length - 1]; r.thread.push({ w: 'me', t, more: false }); S.save(); if (!online()) { toast('코치 노트에 적어 두었습니다.'); return keep(); } if (busy) return; startWait('reply'); keep(); try { const d = await ask('reply', reviewText(id) + '\n\n[코치가 던진 질문] ' + f.data.question + '\n\n[주고받은 말]\n' + r.thread.map(m => (m.w === 'me' ? '배우는 분: ' : '코치: ') + m.t).join('\n')); endWait(); r.thread.push({ w: 'co', t: d.reply + (d.ask ? '\n' + d.ask : ''), more: !!d.ask }); S.save(); syncNotes(); } catch (e) { endWait(); r.thread.pop(); toast(e.message); } if (cur && cur.id === id) keep(); },
     proof: () => { const x = info(cur.id), r = rec(), f = r.feedbacks.slice(-1)[0]; copy('[하루 한 장 바이브코딩] ' + label(x) + ' 완료\n\n오늘의 질문: ' + x.q + '\n내 말로 쓴 답: ' + (r.explain.trim() || LESSONS[cur.id].recap.map(plain).join(' / ')) + (f && f.data.headline ? '\n코치 한마디: ' + f.data.headline : '') + '\n\n연속 ' + streak().n + '일째, 전체 ' + doneList().length + '/72장', '인증 글을 복사했습니다. 단체방에 붙여 넣어 보세요.'); },
-    weekly: async t => { const w = +t.dataset.w, text = '[' + w + '주차 기록] 이름 ' + S.s.profile.name + '\n\n' + weekText(w); if (!online()) return copy(COACH.base + '\n\n' + COACH.weekly.replace(/- (summary|strengths|weak|plan|message): /g, '- ') + '\n\n' + text); if (busy) return toast('앞의 일이 끝나면 다시 눌러 주세요.'); lab.werr = ''; startWait('week' + w); keep(); try { const d = await ask('weekly', text); endWait(); S.s.weekly[w] = { at: Date.now(), data: d }; S.save(); syncNotes(); } catch (e) { endWait(); lab.werr = e.message; } if (/^#\/notes/.test(location.hash)) keep(); },
+    weekly: async t => { const w = +t.dataset.w, text = '[' + w + '주차 기록]\n\n' + weekText(w); if (!online()) return copy(COACH.base + '\n\n' + COACH.weekly.replace(/- (summary|strengths|weak|plan|message): /g, '- ') + '\n\n' + text); if (busy) return toast('앞의 일이 끝나면 다시 눌러 주세요.'); lab.werr = ''; startWait('week' + w); keep(); try { const d = await ask('weekly', text); endWait(); S.s.weekly[w] = { at: Date.now(), data: d }; S.save(); syncNotes(); } catch (e) { endWait(); lab.werr = e.message; } if (/^#\/notes/.test(location.hash)) keep(); },
     /* 낱말, 설정 */
     hide: () => { hide = !hide; shown.clear(); keep(); }, show: t => { shown.add(t.dataset.w); keep(); },
     tone: t => { S.s.profile.tone = t.dataset.v; S.save(); keep(); }, model: t => { S.s.ui.model = t.dataset.v; S.save(); keep(); }, theme: t => { S.s.ui.theme = t.dataset.v; S.save(); applyUi(); keep(); }, rate: t => { S.s.ui.rate = +t.dataset.v; S.save(); keep(); },
