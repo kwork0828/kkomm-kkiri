@@ -14,8 +14,8 @@
     { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "무료 30일 챌린지", "url": "/free-course.html" },
-    { "name": "내 강의", "url": "/classroom.html" },
-    { "name": "수준진단", "url": "/assessment.html" }
+    { "name": "무료 30일 챌린지", "url": "/free-course" },
+    { "name": "내 강의", "url": "/classroom" },
+    { "name": "수준진단", "url": "/assessment" }
   ]
 }

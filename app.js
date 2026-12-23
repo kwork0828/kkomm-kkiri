@@ -23,7 +23,7 @@
   }
   const doneDays = () => Object.keys(state.done).map(Number);
 
-  const courseBridge = "<aside class=\"dream-bridge\"><p><strong>이제 예시를 내 업무에 적용해 보세요.</strong><br>정규과정에서는 내 업무용 결과 양식과 검토 기준까지 만듭니다.</p><a href=\"index.html#course\">꿈끼리AI 정규과정 보기 →</a></aside>";
+  const courseBridge = "<aside class=\"dream-bridge\"><p><strong>이제 예시를 내 업무에 적용해 보세요.</strong><br>정규과정에서는 내 업무용 결과 양식과 검토 기준까지 만듭니다.</p><a href=\"/#course\">꿈끼리AI 정규과정 보기 →</a></aside>";
 
   // ---------- 공통 ----------
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
