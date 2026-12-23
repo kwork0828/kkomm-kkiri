@@ -62,7 +62,7 @@
     const last = state.last, lt = last && { free: 'free', haru: 'paid' }[last.track], recent = lt && data[lt].find(x => x.day === last.day);
     $('room').innerHTML = '<div class="room-grid"><section class="academy-card"><span class="tag">무료 · 30일 챌린지</span><h2>' + n + ' / 30일 완료</h2><progress max="30" value="' + n + '" aria-label="무료 과정 진도"></progress><a class="btn dark" href="' + (next ? url('free', next.day) : 'free-course.html') + '">' + (next ? 'DAY ' + next.day + ' ' + (n ? '이어서 하기' : '시작하기') : '강의 다시 보기') + ' →</a></section>'
       + '<section class="academy-card"><span class="tag">최근 본 강의</span><h2>' + esc(recent?.title || '아직 본 강의가 없어요') + '</h2><a class="text-link" href="' + (recent ? url(lt, last.day) : 'free-course.html') + '">' + (recent ? '최근 강의 열기' : '무료 강의 둘러보기') + ' →</a></section></div>'
-      + '<section class="academy-card enrollment"><span class="tag">' + esc(C.badge) + '</span><h2>' + esc(C.name) + '</h2><p>' + esc(C.size) + ' · ' + esc(C.lead) + '<br>' + esc(C.price) + '</p><a class="text-link" href="paid-course.html">수강 신청 안내 보기 →</a></section>';
+      + '<section class="academy-card enrollment"><span class="tag">' + esc(C.badge) + '</span><h2>' + esc(C.name) + '</h2><p>' + esc(C.size) + ' · ' + esc(C.lead) + '<br>' + esc(C.price) + '</p><a class="text-link" href="paid-course.html">수강 신청 안내 보기 →</a><p class="small">이미 신청하셨다면 <a href="' + esc(C.room) + '">수강생 교실</a>에서 이어서 공부하세요. 전화번호와 숫자 네 자리로 들어갑니다.</p></section>';
   }
 
   /* 강의 상세 */
