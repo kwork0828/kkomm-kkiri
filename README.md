@@ -26,7 +26,11 @@ git pull            # 이미 받아둔 경우 최신으로 맞추기
 | `index.html`, `dream.css`, `dream.js` | 홈(브랜드, 무료·유료 카드, 강사 소개, 출강 문의) |
 | `kk-theme.css`, `home.css`, `about-v2.css`, `site.js` | 공통 디자인 토큰·버튼·머리·바닥글, 홈, 커넥트드림 소개, 공통 동작 |
 | `brand-config.js` | 인포크·유튜브·문의·모집/판매 링크 설정 |
-| `free-course.html`, `paid-course.html`, `lesson.html`, `classroom.html` | 무료 30일 챌린지, 유료 12주 과정 안내, 강의 상세, 내 강의 |
+| `free-course.html`, `paid-course.html`, `lesson.html` | 무료 30일 챌린지, 유료 12주 과정 안내, 강의 상세 |
+| `login.html`, `apply.html`, `classroom.html` | 로그인과 회원가입, 수강 신청(결제하러 가기), 내 강의(진도, 취소·환불 신청, 탈퇴) |
+| `member.js`, `member-page.js`, `member.css` | 위 세 화면과 머리글의 로그인 표시. 회원 정보는 여기에 저장하지 않고 교실 서버에 물어봄 |
+| `member-demo.js` | 미리보기 주소(`*.pages.dev`)에서 교실 서버에 닿지 않을 때만 쓰는 흉내. 적은 내용은 그 창 안에만 남음 |
+| `terms.html`, `privacy.html` | 이용약관, 개인정보처리방침 |
 | `academy-data.js`, `academy.js`, `academy.css`, `academy-videos.js` | 강의 원고 데이터, 검색·진도, 강의별 유튜브 ID |
 | `img/` | 유료 과정 그림과 교재 화면, 공유 미리보기 이미지 |
 | `haru/` | 유료 교재 체험판(1·2장). 비공개 저장소에서 만들어 넣은 것이라 직접 고치지 않음 |
@@ -40,10 +44,22 @@ git pull            # 이미 받아둔 경우 최신으로 맞추기
 
 - **유튜브 영상 연결**: `academy-videos.js`에 `'free-1': '영상ID11자리'` 형식으로 추가
 - **공지 올리기**: `notices.html`의 `<article class="panel">` 블록을 복사해 위에 추가
-- **유료 결제**: `paid-course.html`의 신청 단추 두 개가 래피드(`https://www.latpeed.com/products/vz7_3`)로 연결됩니다. 페이앱 결제링크(`https://www.payapp.kr/L/z4ppSC`)는 지금 화면에 쓰지 않습니다. 가격·링크·개강일 변경 시 `index.html`·`academy-data.js`의 `course`·`refund.html`·`notices.html`·`llms.txt`도 함께 수정
+- **유료 결제**: `paid-course.html`의 신청 단추는 `apply.html`로 가고, 로그인한 분만 거기서 래피드(`https://www.latpeed.com/products/vz7_3`)로 넘어갑니다. 결제 주소와 금액은 `academy-data.js`의 `course`에 있습니다. 페이앱 결제링크(`https://www.payapp.kr/L/z4ppSC`)는 지금 화면에 쓰지 않습니다. 가격·링크·개강일 변경 시 `index.html`·`academy-data.js`의 `course`·`refund.html`·`notices.html`·`llms.txt`도 함께 수정
 - **환불규정**: `refund.html`
 
-진도는 로그인 없이 브라우저 `localStorage`(`dream-academy-v1`, 옛 챌린지는 `green-ai-7day-v1`)에 저장되므로 기기·도메인 간에 옮겨지지 않습니다.
+무료 강의의 진도는 로그인 없이 브라우저 `localStorage`(`dream-academy-v1`, 옛 챌린지는 `green-ai-7day-v1`)에 저장되므로 기기·도메인 간에 옮겨지지 않습니다. 유료 과정의 진도는 교실 서버에 저장되어 휴대폰과 컴퓨터에서 이어집니다.
+
+## 로그인과 유료 수강
+
+```
+회원가입(login) → 수강 신청(apply) → 래피드에서 결제 → 교실이 열림 → 내 강의(classroom)에서 공부 시작하기
+```
+
+- 이 저장소는 파일만 올려 두는 곳이라 누가 회원인지 알 수 없습니다. 회원 장부와 72장 본문은 수강생 교실(`https://haru.kkoomkiri.com`)에 있고, 화면은 `member.js`가 교실의 `/site/...`에 물어봐서 그립니다. 교실 코드는 비공개 저장소 `daily-vibecoding`의 `classroom` 폴더에 있습니다.
+- 이 브라우저에는 로그인 표시와 이름만 남습니다(`localStorage`의 `kk-member`). 교실로 갈 때는 한 번만 쓰고 1분이면 없어지는 표를 받아서 다시 로그인하지 않습니다.
+- 로그인 전에만 보일 것은 `class="kk-out"`, 로그인한 뒤에만 보일 것은 `class="kk-in"`을 붙입니다.
+- 이 컴퓨터에서 처음부터 끝까지 눌러 보려면 두 저장소를 나란히 두고 `daily-vibecoding` 폴더에서 `node classroom/test.mjs --show --site ../kkomm-kkiri`를 돌립니다. 시험용 결제 화면까지 나옵니다.
+- 모으는 정보, 지우는 때, 맡기는 곳을 바꾸면 `privacy.html`과 가입 화면의 안내, 교실의 정리 규칙을 함께 고칩니다.
 
 ## 링크 페이지 · 앱 설치 · 공유 미리보기 (빌더 마리아에서 가져온 기능)
 

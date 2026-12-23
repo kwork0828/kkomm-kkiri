@@ -1,5 +1,6 @@
 /* academy.js · 강의 목록, 강의 상세, 내 강의 (무료 30일 챌린지와 유료 12주 과정)
-   강의 자료와 과정 이름, 가격은 academy-data.js에 있습니다. 진도는 이 브라우저에만 저장합니다. */
+   강의 자료와 과정 이름, 가격은 academy-data.js에 있습니다. 무료 강의의 진도는 이 브라우저에만 저장합니다.
+   유료 과정의 진도와 로그인은 member.js와 member-page.js가 교실 서버에 물어보고 보여 줍니다. */
 (() => {
   'use strict';
   const data = window.ACADEMY_DATA, page = document.body.dataset.page, $ = id => document.getElementById(id);
@@ -56,13 +57,12 @@
     draw();
   }
 
-  /* 내 강의 */
+  /* 내 강의: 무료 강의 쪽. 유료 과정 쪽은 member-page.js가 위에 그린다 */
   function room() {
     const n = freeCount(), next = data.free.find(x => !state.done[key('free', x.day)]);
     const last = state.last, lt = last && { free: 'free', haru: 'paid' }[last.track], recent = lt && data[lt].find(x => x.day === last.day);
     $('room').innerHTML = '<div class="room-grid"><section class="academy-card"><span class="tag">무료 · 30일 챌린지</span><h2>' + n + ' / 30일 완료</h2><progress max="30" value="' + n + '" aria-label="무료 과정 진도"></progress><a class="btn dark" href="' + (next ? url('free', next.day) : 'free-course.html') + '">' + (next ? 'DAY ' + next.day + ' ' + (n ? '이어서 하기' : '시작하기') : '강의 다시 보기') + ' →</a></section>'
-      + '<section class="academy-card"><span class="tag">최근 본 강의</span><h2>' + esc(recent?.title || '아직 본 강의가 없어요') + '</h2><a class="text-link" href="' + (recent ? url(lt, last.day) : 'free-course.html') + '">' + (recent ? '최근 강의 열기' : '무료 강의 둘러보기') + ' →</a></section></div>'
-      + '<section class="academy-card enrollment"><span class="tag">' + esc(C.badge) + '</span><h2>' + esc(C.name) + '</h2><p>' + esc(C.size) + ' · ' + esc(C.lead) + '<br>' + esc(C.price) + '</p><a class="text-link" href="paid-course.html">수강 신청 안내 보기 →</a><p class="small">이미 신청하셨다면 <a href="' + esc(C.room) + '">수강생 교실</a>에서 이어서 공부하세요. 이름, 전화번호, 숫자 네 자리로 들어갑니다.</p></section>';
+      + '<section class="academy-card"><span class="tag">최근 본 강의</span><h2>' + esc(recent?.title || '아직 본 강의가 없어요') + '</h2><a class="text-link" href="' + (recent ? url(lt, last.day) : 'free-course.html') + '">' + (recent ? '최근 강의 열기' : '무료 강의 둘러보기') + ' →</a></section></div>';
   }
 
   /* 강의 상세 */
@@ -83,7 +83,7 @@
     }
     if (open) { state.last = { track: t === 'paid' ? 'haru' : 'free', day: n }; save(); }
     const tag = t === 'free' ? '무료 · DAY ' + n : '유료 · ' + x.week + '주 ' + dayOf(n) + '일차 · ' + (open ? '무료 미리보기' : '커리큘럼');
-    const locked = '<p>이 장의 글과 그림, 실습은 수강생에게 열립니다. 어떤 과정인지 먼저 보고 싶다면 <a href="haru/">첫 장을 무료로 해 보세요</a>. 신청은 <a href="paid-course.html#plans">유료 과정 안내</a>에서 할 수 있습니다.</p>';
+    const locked = '<p>이 장의 글과 그림, 실습은 수강생에게 열립니다. 어떤 과정인지 먼저 보고 싶다면 <a href="haru/">첫 장을 무료로 해 보세요</a>. 신청은 <a href="paid-course.html#plans">유료 과정 안내</a>에서 할 수 있습니다.</p><p>이미 수강 중이면 바로 열립니다.</p><a class="btn dark" href="classroom.html?to=' + x.week + '-' + dayOf(n) + '">내 강의에서 이 장 열기 →</a>';
     const mission = '<h2>실습 미션</h2><p>' + esc(x.task) + '</p><h2>완료 체크</h2><p>' + esc(x.check) + '</p><p>가상 자료나 사용이 승인된 자료로 실습하세요.</p><button id="mark" class="btn dark" type="button"></button><p id="mark-status" role="status"></p>';
     const more = t === 'paid' && open ? '<section class="academy-card"><h2>이 장을 교재 그대로 해 보기</h2><p>눌러 보는 그림이 든 읽을거리, 확인 문제 세 개, 내 설명에 빨간 색연필로 답해 주는 AI 코치 검사까지 체험판에서 끝까지 해 볼 수 있습니다.</p><a class="btn dark" href="haru/">교재 체험판 열기 →</a></section>' : '';
     $('lesson').innerHTML = '<div class="lesson-nav"><a href="' + list + '">← 강의 목록</a><a href="classroom.html">내 강의 →</a></div>'

@@ -10,6 +10,9 @@ const pages = {
   'assessment.html': { path: '/assessment.html', desc: null },
   'notices.html': { path: '/notices.html', desc: null },
   'refund.html': { path: '/refund.html', desc: null },
+  'login.html': { path: '/login.html', desc: null },
+  'terms.html': { path: '/terms.html', desc: null },
+  'privacy.html': { path: '/privacy.html', desc: null },
   'challenge.html': { path: '/challenge.html', desc: '그린 AI 7일 챌린지. 하루 한 미션으로 AI 실습을 시작해요.' },
 };
 const ld = {
