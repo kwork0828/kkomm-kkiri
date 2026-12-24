@@ -166,7 +166,7 @@ const SEC = [['story', '이야기'], ['read', '읽기'], ['try', '해 보기'], 
 function lesson(n) {
   const m = D.LIST[n - 1], L = D.LESSONS[n], wk = D.WEEKS[m.w - 1];
   document.title = `${n}강 ${m.t} | ${D.COURSE.name}`; prompts = [];
-  if (!L) { bar.textContent = `${n}강`; app.innerHTML = `<section class="lock">${img(m.img)}<div><p class="wn">${wk.n}주. ${wk.t}</p><h1 tabindex="-1">${n}강. ${m.t}</h1><p>${m.goal}</p><p><b>만들 것</b> ${m.out}</p><p>이 강은 수강생 교실에서 열립니다. 1강과 2강은 지금 바로 해 볼 수 있습니다.</p><p class="bt"><a class="btn go" href="${D.more}">과정 안내 보기</a><a class="btn line" href="#/l/1">1강 해 보기</a></p></div></section>`; return; }
+  if (!L) { bar.textContent = `${n}강`; app.innerHTML = `<section class="lock">${img(m.img)}<div><p class="wn">${wk.n}주. ${wk.t}</p><h1 tabindex="-1">${n}강. ${m.t}</h1><p>${m.goal}</p><p><b>만들 것</b> ${m.out}</p><p>3강부터 15강은 온라인 수강생 교실에서 열립니다. 1강과 2강은 지금 바로 해 볼 수 있습니다.</p><p class="bt"><a class="btn go" href="${D.more}">과정 안내 보기</a><a class="btn line" href="#/l/1">1강 해 보기</a></p></div></section>`; return; }
   const st = les(n);
   const prev = n > 1 ? D.LIST[n - 2] : null, next = D.LIST[n] || null;
   app.innerHTML = `<div class="ls"><nav class="rail" aria-label="이 강의 차례"><p>${n}강</p><ol>${mapj(SEC, s => `<li><a href="#${s[0]}" data-s="${s[0]}">${s[1]}</a></li>`)}</ol></nav><article>
