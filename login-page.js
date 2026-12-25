@@ -12,7 +12,7 @@
     reset: ['새 비밀번호 정하기', '앞으로 쓸 비밀번호를 두 번 적어 주세요.']
   };
   const link = v => '?' + new URLSearchParams({ ...(v === 'in' ? {} : { tab: v }), ...(q.get('next') ? { next } : {}), ...(q.get('try') ? { try: q.get('try') } : {}) });
-  const title = (t, sub) => { $('#page-title').textContent = t; $('#page-sub').textContent = sub; document.title = t + ' | 꿈끼리AI'; };
+  const title = (t, sub) => { $('#page-title').textContent = t; $('#page-sub').textContent = sub; document.title = t + ' | 커넥트드림'; };
 
   /** 화면 하나를 연다. push가 있으면 뒤로 가기로 돌아올 수 있게 주소에 남긴다 */
   function open(v, push) {
