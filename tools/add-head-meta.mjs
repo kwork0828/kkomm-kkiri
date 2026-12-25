@@ -17,7 +17,7 @@ const pages = {
 };
 const ld = {
   '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: '커넥트드림', url: SITE + '/',
-  logo: SITE + '/icons/icon-512.png', slogan: 'AI로 꿈을 잇고 함께 이루는 사람들, 커넥트드림입니다.',
+  logo: SITE + '/img/connectdream-logo-square.png', slogan: 'AI로 꿈을 잇고 함께 이루는 사람들, 커넥트드림입니다.',
   founder: { '@type': 'Person', name: '황준식', jobTitle: 'AI 교육 강사' },
   sameAs: ['https://www.youtube.com/@connectdream', 'https://connectdream.kr/links'],
 };
@@ -40,7 +40,7 @@ for (const [file, cfg] of Object.entries(pages)) {
   t.push('<meta property="og:site_name" content="커넥트드림"><meta property="og:locale" content="ko_KR">');
   t.push(`<meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`);
   t.push(`<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}/og.png">`);
-  if (!has(/rel="icon"/)) t.push('<link rel="icon" href="dream-mark.svg" type="image/svg+xml">');
+  if (!has(/rel="icon"/)) t.push('<link rel="icon" href="/icons/favicon-96.png" type="image/png">');
   t.push('<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="application-name" content="커넥트드림">');
   if (file === 'index.html') t.push(`<script type="application/ld+json">${JSON.stringify(ld)}</script>`);
   t.push('<script src="/pwa.js" defer></script>');
