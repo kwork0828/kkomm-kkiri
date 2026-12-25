@@ -17,7 +17,7 @@ const pages = {
 };
 const ld = {
   '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: '커넥트드림', url: SITE + '/',
-  logo: SITE + '/icons/icon-512.png', slogan: 'AI로 꿈을 꾸고 이루는 사람들끼리, 커넥트드림입니다.',
+  logo: SITE + '/icons/icon-512.png', slogan: 'AI로 꿈을 잇고 함께 이루는 사람들, 커넥트드림입니다.',
   founder: { '@type': 'Person', name: '황준식', jobTitle: 'AI 교육 강사' },
   sameAs: ['https://www.youtube.com/@connectdream', 'https://connectdream.kr/links'],
 };
@@ -28,7 +28,7 @@ for (const [file, cfg] of Object.entries(pages)) {
   const head = html.match(/<head>([\s\S]*?)<\/head>/)[1];
   const has = (re) => re.test(head);
   const title = (head.match(/<title>([^<]+)<\/title>/) || [])[1] || '커넥트드림';
-  const desc = cfg.desc || (head.match(/<meta name="description" content="([^"]+)"/) || [])[1] || 'AI로 꿈을 꾸고 이루는 사람들끼리, 커넥트드림입니다.';
+  const desc = cfg.desc || (head.match(/<meta name="description" content="([^"]+)"/) || [])[1] || 'AI로 꿈을 잇고 함께 이루는 사람들, 커넥트드림입니다.';
   const url = SITE + cfg.path;
   const t = [];
   if (!has(/name="description"/)) t.push(`<meta name="description" content="${esc(desc)}">`);

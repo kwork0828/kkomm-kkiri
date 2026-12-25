@@ -54,7 +54,7 @@
   <header class="lk-head">
     <img class="lk-logo" src="dream-mark.svg" alt="커넥트드림 로고" width="84" height="84">
     <h1>커넥트<span>드림</span></h1>
-    <p class="slogan">AI로 꿈을 꾸고 이루는 사람들끼리, 커넥트드림입니다.</p>
+    <p class="slogan">AI로 꿈을 잇고 함께 이루는 사람들, 커넥트드림입니다.</p>
     <p class="who">커넥트드림이 운영하는 AI 교육 · 강사 황준식</p>
   </header>
 
@@ -64,8 +64,8 @@
     </ul>
     <section class="lk-group"><h2 class="lk-sec">SNS · 채널</h2><ul class="lk-list">
       <li><a class="lk-row" href="https://www.youtube.com/@connectdream" target="_blank" rel="noopener"><span class="lk-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg></span><span class="lk-txt"><b>유튜브 @connectdream</b><small>화면 보며 따라 하는 AI 실습 영상</small></span><span class="lk-arrow" aria-hidden="true">›</span></a></li>
-      <li><a class="lk-row" href="https://www.instagram.com/koom_kiri/" target="_blank" rel="noopener"><span class="lk-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01"/></svg></span><span class="lk-txt"><b>인스타그램</b><small>AI 꿀팁 카드뉴스 · 수업 현장</small></span><span class="lk-arrow" aria-hidden="true">›</span></a></li>
-      <li><a class="lk-row" href="https://www.threads.com/@koom_kiri" target="_blank" rel="noopener"><span class="lk-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4"/><path d="M15.4 12v1.4a2.3 2.3 0 0 0 4.6 0V12a8 8 0 1 0-3.2 6.4"/></svg></span><span class="lk-txt"><b>스레드</b><small>오늘의 AI 한 줄 팁 · 소통</small></span><span class="lk-arrow" aria-hidden="true">›</span></a></li>
+      <li><a class="lk-row" href="https://www.instagram.com/connectdream.kr/" target="_blank" rel="noopener"><span class="lk-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01"/></svg></span><span class="lk-txt"><b>인스타그램 @connectdream.kr</b><small>AI 꿀팁 카드뉴스 · 수업 현장</small></span><span class="lk-arrow" aria-hidden="true">›</span></a></li>
+      <li><a class="lk-row" href="https://www.threads.com/@connectdream.kr" target="_blank" rel="noopener"><span class="lk-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4"/><path d="M15.4 12v1.4a2.3 2.3 0 0 0 4.6 0V12a8 8 0 1 0-3.2 6.4"/></svg></span><span class="lk-txt"><b>스레드 @connectdream.kr</b><small>오늘의 AI 한 줄 팁 · 소통</small></span><span class="lk-arrow" aria-hidden="true">›</span></a></li>
       <li><a class="lk-row" href="https://blog.naver.com/PostList.naver?blogId=god_1st&amp;categoryNo=38" target="_blank" rel="noopener"><span class="lk-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span class="lk-txt"><b>네이버 블로그</b><small>강의 후기 · 따라 하기 글</small></span><span class="lk-arrow" aria-hidden="true">›</span></a></li>
     </ul></section>
     <section class="lk-group"><h2 class="lk-sec">기업·기관 담당자님</h2><ul class="lk-list">
@@ -95,7 +95,7 @@
 document.getElementById('lk-share').addEventListener('click', async function () {
   var url = 'https://connectdream.kr/links', msg = document.getElementById('lk-msg');
   try {
-    if (navigator.share) await navigator.share({ title: '커넥트드림', text: 'AI로 꿈을 꾸고 이루는 사람들끼리, 커넥트드림', url: url });
+    if (navigator.share) await navigator.share({ title: '커넥트드림', text: 'AI로 꿈을 잇고 함께 이루는 사람들, 커넥트드림', url: url });
     else { await navigator.clipboard.writeText(url); msg.textContent = '링크를 복사했어요'; setTimeout(function () { msg.textContent = ''; }, 2000); }
   } catch (e) {}
 });
