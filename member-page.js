@@ -52,13 +52,13 @@
   const box = $('#member'); let timer = 0, polls = 0, state = '';
   /** 주소에 to(볼 장)나 go(교실 문에서 로그인하러 온 사람)가 있으면 로그인한 뒤에 교실까지 바로 데려간다 */
   async function room() {
-    const to = (q.get('to') || '').match(/^\d{1,2}-\d$/), straight = to || q.get('go') === '1';
-    if (!M.on) { if (straight) return location.replace('login.html?next=' + encodeURIComponent('classroom.html?' + (to ? 'to=' + to[0] : 'go=1'))); return guest(); }
+    const to = (q.get('to') || '').match(/^\d{1,2}-\d$/), ax = q.get('go') === 'ax', straight = to || ax || q.get('go') === '1';
+    if (!M.on) { if (straight) return location.replace('login.html?next=' + encodeURIComponent('classroom.html?' + (to ? 'to=' + to[0] : ax ? 'go=ax' : 'go=1'))); return guest(); }
     if (!box.children.length) box.innerHTML = '<p class="academy-card" role="status">내 강의를 불러오는 중입니다.</p>';
     try {
       const { me } = await M.call('me'), added = location.hash === '#added'; draw(me); if (!straight && !added) return;
       history.replaceState(null, '', location.pathname); q.delete('to'); q.delete('go');
-      if (added) { $('#ways-note').textContent = '로그인하는 방법을 더했습니다.'; $('#me').scrollIntoView(); } else if (me.state === 'on') enter($('#go'), to && to[0]);
+      if (added) { $('#ways-note').textContent = '로그인하는 방법을 더했습니다.'; $('#me').scrollIntoView(); } else if (ax) { const b = $('#ax-go'); if (b) axEnter(b); } else if (me.state === 'on') enter($('#go'), to && to[0]);
     } catch (e) { if (e.status === 401) return guest(e.message); box.innerHTML = '<section class="academy-card"><h2>내 강의를 불러오지 못했습니다</h2><p>' + esc(e.message) + '</p><div class="enroll-actions"><button type="button" class="btn primary" id="again">다시 해 보기</button><a class="btn dark" href="' + esc(C.room) + '">교실로 바로 가기</a></div></section>'; $('#again').onclick = room; }
   }
   async function enter(b, to) {
@@ -88,24 +88,43 @@
     over: me => ['볼 수 있는 기간이 끝났습니다.', card('기간 끝남', esc(C.name), '<p>' + date(me.until) + '까지 볼 수 있었습니다. ' + me.total + '장 가운데 ' + me.done + '장을 끝내셨습니다. 더 보고 싶으면 문의해 주세요. 공부한 기록은 기간이 끝나고 90일 동안 남아 있습니다.</p><div class="enroll-actions"><a class="btn primary" href="./#business">문의하기</a><a class="btn dark" href="apply.html">다시 신청하기</a></div>')],
     closed: () => ['지금은 수강하고 있지 않습니다.', card('취소됨', esc(C.name), '<p>수강이 취소되었습니다. 다시 신청하면 하던 곳에서 이어집니다. 취소한 적이 없으면 문의해 주세요.</p><div class="enroll-actions"><a class="btn primary" href="apply.html">다시 신청하기</a><a class="btn dark" href="./#business">문의하기</a></div>')]
   };
+  /* ---------- AI·AX 자동화: 로그인은 함께 쓰고 진도, 날짜, 취소는 따로다. 교실 서버의 src/ax.js가 me.ax로 알려 준다 ---------- */
+  const axOwing = me => !!me.ax && (me.ax.state === 'leave' || me.ax.state === 'on' && me.ax.paid > 0 && me.ax.back !== 0);
+  const axSub = x => x.state === 'on' ? x.open ? '오늘도 한 강이면 됩니다.' : date(x.opens) + '에 개강합니다. 준비편과 1강, 2강은 지금 먼저 해 볼 수 있습니다.' : x.state === 'leave' ? 'AI·AX 자동화의 수강 취소를 신청하셨습니다.' : '지금은 수강하고 있지 않습니다.';
+  function axCard(me) {
+    const x = me.ax, NAME = 'AI·AX 자동화', ask = '<a class="btn dark" href="./#business">문의하기</a>'; if (!x) return '';
+    const put = (tag, h, b) => card(tag, h, b).replace('<section ', '<section id="ax" ');
+    if (x.state === 'leave') return put(NAME + ' · 취소 신청함', '환불을 준비하고 있습니다', '<p>AI·AX 교실은 닫아 두었습니다. 3영업일 안에 돌려드립니다. 카드사에 따라 실제로 들어오기까지 며칠 더 걸릴 수 있습니다.</p><dl class="mb-write"><div><dt>신청한 날</dt><dd>' + date(kst(x.leave)) + '</dd></div><div><dt>돌려받을 금액</dt><dd>' + (x.paid && x.back !== null ? won(x.back) : '연 강을 셈해서 알려 드립니다') + '</dd></div></dl>' + ERR + '<div class="enroll-actions"><button type="button" class="btn ghost-dark" id="ax-stay">신청 거두고 계속 공부하기</button>' + ask + '</div>');
+    if (x.state !== 'on') return put(NAME, x.state === 'over' ? '볼 수 있는 기간이 끝났습니다' : '수강이 닫혀 있습니다', '<p>' + (x.state === 'over' ? date(x.until) + '까지 볼 수 있었습니다. ' : '') + x.total + '강 가운데 ' + x.done + '강을 마치셨습니다. 더 보고 싶으면 문의해 주세요.</p><div class="enroll-actions">' + ask + '</div>');
+    const can = x.next && (x.open || x.next.free), first = !x.done && !x.opened;
+    return put(NAME + ' · 수강 중', '내 일 하나를 AI에게 맡기는 5주', '<progress max="' + x.total + '" value="' + x.done + '" aria-label="' + x.total + '강 가운데 마친 강"></progress><p class="mb-count"><b>' + x.done + '강</b> 마침, 모두 ' + x.total + '강</p>'
+      + (!x.next ? '<p class="mb-next"><small>다 마쳤습니다</small><b>' + x.total + '강을 모두 마치셨습니다. 축하합니다.</b></p>' : can ? '<p class="mb-next"><small>' + (first ? '첫 강' : '다음 강') + '</small><b>' + x.next.n + '강. ' + esc(x.next.t) + '</b></p>' : '<p class="mb-next"><small>미리 볼 수 있는 강을 다 하셨습니다</small><b>나머지는 ' + date(x.opens) + '에 열립니다.</b></p>')
+      + ERR + '<button type="button" class="btn primary mb-go" id="ax-go" data-n="' + (can ? x.next.n : '') + '">' + (!can ? '교실 열기' : first ? '공부 시작하기' : '이어서 공부하기') + ' →</button><dl class="cr-facts mb-facts"><div><dt>' + (x.open ? '개강한 날' : '개강하는 날') + '</dt><dd>' + plain(x.opens) + '</dd></div><div><dt>볼 수 있는 마지막 날</dt><dd>' + plain(x.until) + '</dd></div><div><dt>열어 본 강</dt><dd>' + x.opened + '강</dd></div></dl>'
+      + more('AI·AX 수강 취소·환불 신청', '<form id="ax-leave" class="mb-leave" novalidate><p>' + (!x.paid ? '결제한 기록을 확인해서 돌려받을 금액을 알려 드립니다.' : x.back !== null ? '개강 전이라 낸 금액 ' + won(x.back) + '을 모두 돌려드립니다.' : '연 강을 셈해서 돌려받을 금액을 알려 드립니다.') + '</p><p>신청하면 AI·AX 교실이 바로 닫히고, 3영업일 안에 돌려드립니다. 그 전에는 신청을 거둘 수 있습니다.' + (me.state === 'on' ? ' ' + esc(C.name) + '은 그대로 이어집니다.' : '') + (x.done ? ' 적어 둔 글을 남기고 싶으면 먼저 교실의 "내 결과물"에서 내려받아 두세요.' : '') + '</p>' + ERR + go('AI·AX 수강 취소 신청하기', 'ghost-dark') + '</form>'));
+  }
+  async function axEnter(b) {
+    busy(b, '교실을 여는 중입니다'); const err = $('#ax .mb-err'); err.hidden = true;
+    try { location.href = (await M.call('ax', { do: 'ticket', n: +b.dataset.n || 0 })).url; } catch (e) { if (e.status === 401) return guest(e.message); wrong(err, e); busy(b); }
+  }
   /** 수강 취소(환불) 신청. 신청할 때보다 어렵지 않아야 하므로 까닭을 묻거나 비밀번호를 다시 적게 하지 않는다 */
   function cancel(me, bye) {
     const r = me.refund, how = !r.paid ? '결제한 기록을 확인해서 돌려받을 금액을 알려 드립니다.' : !me.open ? '개강 전이라 낸 금액을 모두 돌려드립니다.' : '낸 금액에서 열어 본 장의 몫을 빼고 돌려드립니다(<a href="refund.html">환불규정</a>).';
     return '<form class="mb-leave" novalidate><p>' + how + '</p>' + (r.paid ? '<dl class="mb-write"><div><dt>낸 금액</dt><dd>' + won(r.paid) + '</dd></div>' + (me.open ? '<div><dt>열어 본 장</dt><dd>' + me.total + '장 가운데 ' + me.opened + '장</dd></div>' : '') + '<div><dt>돌려받을 금액</dt><dd>' + won(r.back) + '</dd></div></dl>' : '')
-      + '<p>' + (me.state === 'on' ? '신청하면 교실이 바로 닫히고, ' : '신청하시면 ') + '3영업일 안에 돌려드립니다. 그 전에는 신청을 거둘 수 있습니다.' + (me.done ? ' 공부한 기록을 남기고 싶으면 먼저 교실의 설정에서 내보내 두세요.' : '') + (bye ? ' 환불이 끝나면 회원 정보를 지웁니다.' : '') + '</p>' + (bye ? '' : '<label class="mb-check"><input type="checkbox" name="bye"><span>환불이 끝나면 회원 정보도 지워 주세요(회원 탈퇴).</span></label>') + ERR + go(bye ? '수강 취소하고 탈퇴 신청하기' : '수강 취소 신청하기', 'ghost-dark') + '</form>';
+      + '<p>' + (me.state === 'on' ? '신청하면 교실이 바로 닫히고, ' : '신청하시면 ') + '3영업일 안에 돌려드립니다. 그 전에는 신청을 거둘 수 있습니다.' + (me.done ? ' 공부한 기록을 남기고 싶으면 먼저 교실의 설정에서 내보내 두세요.' : '') + (bye ? ' 환불이 끝나면 회원 정보를 지웁니다.' : '') + '</p>' + (bye || me.ax && /on|leave/.test(me.ax.state) ? '' : '<label class="mb-check"><input type="checkbox" name="bye"><span>환불이 끝나면 회원 정보도 지워 주세요(회원 탈퇴).</span></label>') + ERR + go(bye ? '수강 취소하고 탈퇴 신청하기' : '수강 취소 신청하기', 'ghost-dark') + '</form>';
   }
   const owing = me => (me.state === 'on' || me.state === 'wait' && me.ask.paid) && !(me.refund.paid && !me.refund.back); // 돌려드릴 돈이 있으면 환불부터 한다
-  const bills = me => !me.orders.length ? '' : '<h3>결제 기록</h3><ul class="mb-bills">' + me.orders.map(o => '<li>' + (o.paid ? '<span>' + date(o.paid) + '</span>' : '') + '<b>' + esc(planOf(o.plan).name) + (o.amount ? ' ' + won(o.amount) : '') + ' 결제</b>' + (o.status === 'canceled' ? '<span>' + date(o.canceled) + '</span><b>' + (o.back ? won(o.back) + ' ' : '') + '환불</b>' : '') + '</li>').join('') + '</ul>';
+  const bills = me => { const all = [...me.orders, ...(me.ax ? me.ax.orders.map(o => ({ ...o, ax: 1 })) : [])]; return !all.length ? '' : '<h3>결제 기록</h3><ul class="mb-bills">' + all.map(o => '<li>' + (o.paid ? '<span>' + date(o.paid) + '</span>' : '') + '<b>' + (o.ax ? 'AI·AX 자동화' : esc(planOf(o.plan).name)) + (o.amount ? ' ' + won(o.amount) : '') + ' 결제</b>' + (o.status === 'canceled' ? '<span>' + date(o.canceled) + '</span><b>' + (o.back ? won(o.back) + ' ' : '') + '환불</b>' : '') + '</li>').join('') + '</ul>'; };
   const hasMail = me => me.ways.some(w => w.way === 'mail');
   /** 로그인하는 방법: 무엇으로 들어오는지 보여 주고, 더하거나 끊는다. 하나만 남으면 끊는 단추를 보이지 않는다 */
   const ways = me => '<h3>로그인하는 방법</h3>' + F.list(me.ways, me.ways.length > 1 ? w => '<button type="button" class="mb-link" data-cut="' + w.way + '" aria-label="' + F.NAME[w.way] + ' 로그인 끊기">끊기</button>' : null) + '<p class="small" id="ways-note" role="status"></p>'
     + '<details class="mb-more" id="add"><summary>로그인 방법 더하기</summary><p>다른 방법을 이어 두면 그것으로도 들어올 수 있습니다. 공부한 기록은 하나로 이어집니다.</p>' + ERR + '<div class="mb-quick"><div class="mb-social"></div></div>' + (hasMail(me) ? '' : '<form id="mail" novalidate><h4>이메일과 비밀번호 만들기</h4>' + F.email('add-mail', '아이디로 쓸 이메일') + F.password('add-pw', '비밀번호 정하기', true) + ERR + go('만들기') + '</form>') + '</details>'
     + (hasMail(me) ? more('비밀번호 바꾸기', '<form id="repw" novalidate>' + F.password('pw-old', '지금 쓰는 비밀번호') + F.password('pw-new', '새 비밀번호', true) + ERR + go('바꾸기') + '<p class="small" role="status"></p><p class="small">지금 쓰는 비밀번호가 생각나지 않으면 <a href="login.html?tab=forgot">비밀번호 찾기</a>를 눌러 주세요.</p></form>') : '');
   function draw(me) {
-    state = me.state; const [sub, main] = VIEW[state](me); title(me.name + '님, 안녕하세요', sub);
-    box.className = 'mb-two'; box.innerHTML = main + '<section class="academy-card mb-me" id="me"><h2>내 정보</h2><dl class="mb-write"><div><dt>이름</dt><dd>' + esc(me.name) + '</dd></div><div><dt>전화번호</dt><dd>끝자리 ' + esc(me.last4) + '</dd></div></dl>'
+    state = me.state; const lone = me.ax && state === 'none', [sub, main] = lone ? [axSub(me.ax), ''] : VIEW[state](me); title(me.name + '님, 안녕하세요', sub); // AI·AX만 듣는 분께는 그것만 보인다
+    box.className = 'mb-two'; box.innerHTML = '<div class="mb-col">' + main + axCard(me) + '</div><section class="academy-card mb-me" id="me"><h2>내 정보</h2><dl class="mb-write"><div><dt>이름</dt><dd>' + esc(me.name) + '</dd></div><div><dt>전화번호</dt><dd>끝자리 ' + esc(me.last4) + '</dd></div></dl>'
       + bills(me) + ways(me)
       + more('회원 탈퇴', me.state === 'leave' ? '<p>' + (me.leave.bye ? '탈퇴도 함께 신청하셨습니다. 환불이 끝나면 회원 정보를 지웁니다.' : '수강 취소를 신청해 두셨습니다. 환불이 끝난 뒤에 회원 정보도 지울까요?') + '</p>' + (me.leave.bye ? '' : ERR + '<button type="button" class="btn ghost-dark" id="bye">환불이 끝나면 탈퇴하기</button>')
+        : axOwing(me) ? '<p>' + (me.ax.state === 'leave' ? 'AI·AX 자동화의 환불이 끝나면 탈퇴할 수 있습니다.' : 'AI·AX 자동화를 수강하고 계십니다. 돌려드릴 수강료가 있으니, AI·AX 자동화의 "수강 취소·환불 신청"을 먼저 해 주세요. 환불이 끝나면 여기서 탈퇴할 수 있습니다.') + '</p>'
         : owing(me) ? cancel(me, true)
         : '<form id="quit" novalidate><p>회원 정보를 바로 지웁니다. 되돌릴 수 없습니다. 결제한 적이 있으면 결제 기록과 장을 연 기록만 법에 따라 5년 동안 남습니다.</p><div class="mb-field"><label for="quit-name">잘못 누른 것이 아니면 이름을 적어 주세요</label><input id="quit-name" type="text" autocomplete="off" maxlength="30"></div>' + ERR + go('탈퇴하기', 'ghost-dark') + '</form>')
       + '<div class="mb-out"><button type="button" class="btn ghost-dark" id="out">로그아웃</button><span class="small">함께 쓰는 컴퓨터라면 꼭 눌러 주세요.</span></div></section>';
@@ -116,7 +135,10 @@
     on('drop', async b => { busy(b, '지우는 중입니다'); try { draw((await M.call('apply', { do: 'drop' })).me); } catch { room(); } });
     on('look', async b => { busy(b, '확인하는 중입니다'); await room(); const s = $('#looked'); if (s) s.textContent = '아직 확인 중입니다. 조금 뒤에 다시 보겠습니다.'; });
     const ask2 = async (b, body, err) => { busy(b, '잠시만 기다려 주세요'); err.hidden = true; try { draw((await M.call('cancel', body)).me); scrollTo(0, 0); } catch (e) { if (e.status === 401) return guest(e.message); wrong(err, e); busy(b); } };
-    box.querySelectorAll('.mb-leave').forEach(f => { f.onsubmit = e => { e.preventDefault(); const b = $('[type=submit]', f); if (!b.disabled) ask2(b, { bye: f.bye ? f.bye.checked : true }, $('.mb-err', f)); }; });
+    on('ax-go', axEnter); on('ax-stay', b => axAsk(b, 'stay', $('#ax .mb-err')));
+    const axAsk = async (b, what, err) => { busy(b, '잠시만 기다려 주세요'); err.hidden = true; try { draw((await M.call('ax', { do: what })).me); $('#ax').scrollIntoView(); } catch (e) { if (e.status === 401) return guest(e.message); wrong(err, e); busy(b); } }, axf = $('#ax-leave');
+    if (axf) axf.onsubmit = e => { e.preventDefault(); const b = $('[type=submit]', axf); if (!b.disabled) axAsk(b, 'leave', $('.mb-err', axf)); };
+    box.querySelectorAll('.mb-leave:not(#ax-leave)').forEach(f => { f.onsubmit = e => { e.preventDefault(); const b = $('[type=submit]', f); if (!b.disabled) ask2(b, { bye: f.bye ? f.bye.checked : true }, $('.mb-err', f)); }; });
     on('stay', b => ask2(b, { do: 'drop' }, $('.mb-err', box))); on('bye', b => ask2(b, { bye: true }, $('.mb-err', b.parentNode)));
     on('out', async b => { busy(b, '나가는 중입니다'); await M.out(); guest('로그아웃했습니다.'); scrollTo(0, 0); });
 
@@ -145,6 +167,6 @@
 
   if (page === 'apply') apply(); else if (page === 'room') {
     room(); addEventListener('pageshow', e => { if (e.persisted) room(); });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && M.on && $('#look,#paid,#go')) { polls = 0; look(); } }); // 결제하거나 공부하고 돌아왔을 때
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && M.on && $('#look,#paid,#go,#ax-go')) { polls = 0; look(); } }); // 결제하거나 공부하고 돌아왔을 때
   }
 })();

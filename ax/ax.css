@@ -175,3 +175,9 @@ input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--green);f
   .pgh,.lock{grid-template-columns:1fr;gap:12px;padding-top:28px}.pgh .ch,.lock .ch{max-height:150px;margin:0}.fls .sh{flex-direction:column;align-items:stretch}.crit{padding:20px 16px}.crit label{grid-template-columns:1fr 84px;gap:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 영어 단추 풀이와 수강생 교실 */
+.enb{margin:14px 0 4px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:#fff}.enb p{margin:0;color:var(--sub);font-size:.95rem}.enb p b{margin-right:10px;color:var(--ink)}.enb ul{display:flex;flex-wrap:wrap;gap:8px 20px;margin:10px 0 0;padding:0;list-style:none}.enb li{display:inline-flex;align-items:baseline;gap:7px}
+.rm{margin-top:14px;font-size:1rem;color:var(--sub)}.rm b{color:var(--ink)}.bd1{margin:24px 0 0;padding:14px 18px;border-left:4px solid var(--green);background:#fff;white-space:pre-wrap}.bd1 b{margin-right:10px;color:var(--green)}
+.ld{padding:80px 0;text-align:center;color:var(--sub)}
+#bn{position:fixed;left:50%;bottom:20px;z-index:30;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:12px 20px;border-radius:12px;background:var(--deep);color:#fff;font-weight:600}#bn a{color:var(--lime);margin-left:8px}#bn[hidden]{display:none}

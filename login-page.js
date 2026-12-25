@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const M = window.Member, F = window.MemberForm, { $, esc, busy, wrong, button } = F, q = new URLSearchParams(location.search), err = $('#notice'), wait = $('#wait');
-  const safe = s => /^(classroom|apply)\.html(\?(to=\d{1,2}-\d|go=1|plan=(basic|standard)))?$/.test(s || '') ? s : 'classroom.html'; let next = safe(q.get('next'));
+  const safe = s => /^(classroom|apply)\.html(\?(to=\d{1,2}-\d|go=(?:1|ax)|plan=(basic|standard)))?$/.test(s || '') ? s : 'classroom.html'; let next = safe(q.get('next'));
   const VIEW = {
     in: ['로그인', '신청한 강의는 "내 강의"에서 이어서 볼 수 있습니다.'],
     join: ['회원가입', '가입하면 유료 과정을 신청하고, 휴대폰과 컴퓨터에서 이어서 공부할 수 있습니다.'],
