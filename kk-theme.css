@@ -18,8 +18,7 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Ne
 .kk-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--k-line)}
 .kk-header-in{max-width:1400px;margin:0 auto;height:76px;display:flex;align-items:center;gap:24px;padding:0 var(--gutter)}
 .kk-logo{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:900;font-size:24px;color:var(--k-ink);text-decoration:none;letter-spacing:-.04em;flex:none}
-.kk-logo img{width:36px;height:36px}.kk-logo b{color:var(--k-green);margin-left:-9px}
-.kk-logo small{font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--k-sub)}
+.kk-logo img{width:auto;height:48px}.kk-logo b{color:var(--k-green)}
 .kk-menu{display:flex;gap:clamp(12px,1.4vw,24px);margin:0 auto}
 .kk-menu a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:var(--k-ink);text-decoration:none;white-space:nowrap}
 .kk-menu a:hover{color:var(--k-green);text-decoration:none}
@@ -60,13 +59,13 @@ html:not([data-member]) .kk-in,html[data-member] .kk-out{display:none!important}
 @media(max-width:760px){
   .kk-header{top:-56px}
   .kk-header-in{height:auto;display:grid;grid-template-columns:1fr auto auto;grid-template-rows:56px 44px;align-items:center;gap:0 8px;padding:0 20px}
-  .kk-logo{grid-column:1;grid-row:1;min-width:0;font-size:21px;gap:7px}.kk-logo img{width:30px;height:30px}.kk-logo b{margin-left:-7px}.kk-logo small{display:none}
+  .kk-logo{grid-column:1;grid-row:1;min-width:0;font-size:18px;gap:7px}.kk-logo img{height:36px}
   .kk-actions{grid-column:2;grid-row:1;margin-left:0}.kk-actions .black.kk-out{display:none}.kk-burger{grid-column:3;grid-row:1}
   .kk-menu{display:flex;grid-column:1/-1;grid-row:2;margin:0 -20px;padding:0 44px 0 20px;gap:20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
   .kk-menu::-webkit-scrollbar{display:none}
   .kk-menu a{flex:none;font-size:15px;min-width:44px;justify-content:center}
 }
-@media(max-width:374px){.kk-actions .kk-pill{padding:6px 14px}}
+@media(max-width:374px){.kk-logo span{display:none}.kk-actions .kk-pill{padding:6px 14px}}
 
 /* 하위 페이지 첫 화면: 소개 페이지와 같은 왼쪽 정렬·같은 배경 */
 .academy-hero{background:linear-gradient(180deg,#fff 0%,var(--k-bg) 100%)!important;color:var(--k-ink)!important;padding:clamp(36px,6vw,84px) 0 clamp(28px,4vw,52px)!important}
