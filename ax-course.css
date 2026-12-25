@@ -31,3 +31,6 @@
   .ax-tbl table,.ax-tbl tbody,.ax-tbl tr,.ax-tbl td,.ax-tbl tbody th{display:block}.ax-tbl thead{display:none}.ax-tbl tr{padding:14px 16px}.ax-tbl tbody th{padding:0;font-size:17px}.ax-tbl td{padding:6px 0 0;border:0!important}.ax-tbl tbody tr+tr>*{border-top:0}.ax-tbl tbody tr+tr{border-top:1px solid var(--k-line)}.ax-tbl td:before{content:attr(data-l);display:block;font-size:var(--fs-cap);color:var(--k-sub)}
   .ax-light li{grid-template-columns:30px 1fr}.ax-light span{grid-column:2;margin-top:-8px}
 }
+
+/* 신청하는 순서 */
+.ax-how{display:grid;gap:8px;margin:14px 0 18px;padding-left:1.4em;line-height:1.7}.ax-how a,.enrollment .small a{color:var(--k-green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
