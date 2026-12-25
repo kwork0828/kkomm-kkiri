@@ -1,13 +1,12 @@
-# 커넥트드림 (ConnectDream) · 꿈끼리AI
+# 커넥트드림 (ConnectDream)
 
-> 커넥트드림(ConnectDream)은 대표 황준식이 운영하는 취업 코칭·AI 실전 교육 사업체이며, 꿈끼리AI는 커넥트드림이 운영하는 AI 교육 브랜드입니다. 무료 30일 챌린지, 12주 과정 하루 한 장 바이브코딩, 중소기업 AX 도입 컨설팅·임직원 교육을 제공합니다.
+> 커넥트드림(ConnectDream)은 대표 황준식이 운영하는 취업 코칭·AI 실전 교육 사업체입니다. 무료 30일 챌린지, 12주 과정 하루 한 장 바이브코딩, 중소기업 AX 도입 컨설팅·임직원 교육을 제공합니다.
 
 최종 업데이트: 2026-12-25
 
 ## 한눈에 보기
 
 - 사업체: 커넥트드림 (ConnectDream) · 대표 황준식
-- 브랜드: 꿈끼리AI (커넥트드림이 운영하는 AI 교육 브랜드)
 - 하는 일: 취업·커리어 코칭(10년), AI 실전 교육(무료 30일 챌린지·12주 과정 하루 한 장 바이브코딩), 중소기업 AX 도입 컨설팅·임직원 교육
 - 웹사이트: https://connectdream.kr/
 - 문의: 010-7926-3160 · lovesj1978@naver.com
@@ -26,7 +25,7 @@
 - AI/AX 솔루션 (기업 컨설팅·구축): https://connectdream.kr/solutions
 - 새벽 3시 생존 체크리스트 (무료 PDF): https://connectdream.kr/3am
 - 공지사항: https://connectdream.kr/notices
-- 꿈끼리 LINK (링크 모음): https://connectdream.kr/links
+- 커넥트드림 LINK (링크 모음): https://connectdream.kr/links
 - 로그인·회원가입: https://connectdream.kr/login
 - 환불규정: https://connectdream.kr/refund
 - 이용약관: https://connectdream.kr/terms

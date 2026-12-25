@@ -76,7 +76,7 @@
     const q = new URLSearchParams(location.search), t = q.get('track') === 'paid' ? 'paid' : 'free', n = Number(q.get('day') || 1);
     const x = data[t].find(x => x.day === n), list = t + '-course.html', open = isOpen(t, n), cp = data.checkpoints?.[key(t, n)];
     if (!x) { $('lesson').innerHTML = '<div class="academy-card">해당 강의가 없습니다. <a href="' + list + '">강의 목록으로</a></div>'; return; }
-    $('page-title').textContent = x.title; document.title = x.title + ' | 꿈끼리AI';
+    $('page-title').textContent = x.title; document.title = x.title + ' | 커넥트드림';
     if (t === 'paid') { // 유료는 머리글에 과정 이름과 오늘의 질문을 보여 준다
       document.querySelector('.academy-kicker').textContent = C.name + ' · ' + x.week + '주 ' + dayOf(n) + '일차';
       $('page-title').nextElementSibling.textContent = x.q;

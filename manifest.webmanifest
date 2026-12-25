@@ -1,7 +1,7 @@
 {
-  "name": "꿈끼리AI | 함께 배우는 실무 AI",
-  "short_name": "꿈끼리AI",
-  "description": "AI 로 꿈을 꾸고 이루는 사람들끼리, 꿈끼리 AI 입니다. 무료 30일 챌린지와 12주 바이브코딩 과정.",
+  "name": "커넥트드림 | 함께 배우는 실무 AI",
+  "short_name": "커넥트드림",
+  "description": "AI로 꿈을 꾸고 이루는 사람들끼리, 커넥트드림입니다. 무료 30일 챌린지와 12주 바이브코딩 과정.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

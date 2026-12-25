@@ -1,4 +1,4 @@
-/* 꿈끼리 소개 - 문의 메일 작성 도우미 (입력 내용은 어디에도 저장하지 않음) */
+/* 커넥트드림 소개 - 문의 메일 작성 도우미 (입력 내용은 어디에도 저장하지 않음) */
 (function(){
   var EMAIL = 'lovesj1978@naver.com';
   var form = document.getElementById('ask-form');
@@ -30,13 +30,13 @@
     if (t) topicErr.textContent = '';
     if (msg.value.trim()) msgErr.textContent = '';
   }
-  function subject(){ return '[꿈끼리AI] ' + (topic() || '상담') + ' 문의'; }
+  function subject(){ return '[커넥트드림] ' + (topic() || '상담') + ' 문의'; }
   function body(){
     var lines = ['[문의할 일] ' + topic()];
     if (nameEl.value.trim()) lines.push('[이름·회사] ' + nameEl.value.trim());
     if (telEl.value.trim()) lines.push('[연락받을 번호] ' + telEl.value.replace(/[^0-9]/g, ''));
     if (fromEl.value) lines.push('[알게 된 경로] ' + fromEl.value);
-    lines.push('', '[문의 내용]', msg.value.trim(), '', '(꿈끼리AI 홈페이지 꿈끼리 소개 페이지에서 작성)');
+    lines.push('', '[문의 내용]', msg.value.trim(), '', '(커넥트드림 홈페이지 소개 페이지에서 작성)');
     return lines.join('\r\n');
   }
   function valid(){

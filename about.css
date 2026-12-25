@@ -1,4 +1,4 @@
-/* 꿈끼리 소개(about) 페이지 - 브랜드 색(초록·라임)은 kk-theme.css 변수 사용 */
+/* 커넥트드림 소개(about) 페이지 - 브랜드 색(초록·라임)은 kk-theme.css 변수 사용 */
 .kk-about [id]{scroll-margin-top:96px}
 .ab-eye{color:var(--k-green);font-weight:700;font-size:15px;margin:0 0 12px;letter-spacing:-.01em}
 .ab-eye.light{color:var(--k-lime)}
@@ -72,7 +72,7 @@
 .ab-auto li:before{content:'';position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--k-green)}
 .ab-link{display:inline-block;margin-top:24px;font-weight:700;color:var(--k-ink);text-underline-offset:5px}
 
-/* 5. 꿈끼리AI의 생각 (다크) */
+/* 5. 커넥트드림의 생각 (다크) */
 .ab-why{background:#0d0f0e;color:#fff;padding-top:clamp(80px,10vw,140px)}
 .ab-why h2{font-size:clamp(38px,5.4vw,78px);font-weight:800;letter-spacing:-.06em;line-height:1.12;margin:0 0 clamp(40px,5vw,70px)}
 .ab-why-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:start}
@@ -100,7 +100,7 @@
 .ab-banner h2{font-size:clamp(36px,4.8vw,70px);font-weight:800;letter-spacing:-.06em;line-height:1.12;margin:0 0 24px}
 .ab-banner p{max-width:720px;color:#33413a;font-size:clamp(16px,1.4vw,19px);line-height:1.8;margin:0}
 
-/* 7. 꿈끼리부터 AI로 */
+/* 7. 커넥트드림부터 AI로 */
 .ab-self{display:grid;grid-template-columns:42% 58%;margin-top:clamp(80px,9vw,130px)}
 .ab-self-left{background:var(--k-deep);color:#fff;display:flex;justify-content:flex-end;padding:clamp(60px,8vw,120px) clamp(30px,4vw,70px) clamp(60px,8vw,120px) 4.5vw}
 .ab-self-left>div{max-width:440px;width:100%}

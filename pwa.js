@@ -1,5 +1,5 @@
 /*!
- * pwa.js · 꿈끼리AI 앱 설치 도우미 (빌더 마리아 bm-install.js 기반)
+ * pwa.js · 커넥트드림 앱 설치 도우미 (빌더 마리아 bm-install.js 기반)
  * - 서비스워커 등록 (오프라인일 때 마지막 화면 보여주기)
  * - 주소에 ?install=1 이 있거나, data-kk-install 버튼을 누르면 기기에 맞는 설치 안내 창
  *   · Android·PC(Chrome/Edge): [설치] 버튼으로 바로 설치
@@ -54,7 +54,7 @@
         '<div class="r"><button class="s" id="kk-x">나중에</button><button class="p" id="kk-ins-go" ' + (deferred ? '' : 'disabled') + '>' + (deferred ? '설치' : '준비 중…') + '</button></div>' +
         '<p id="kk-hint" style="font-size:13px;display:none">설치 버튼이 켜지지 않으면 ' + (android ? '오른쪽 위 ⋮ → 앱 설치' : '주소창 오른쪽 설치 아이콘(⊕)') + '을 눌러 주세요.</p>';
     }
-    var m = el('<div id="kk-ins" role="dialog" aria-modal="true" aria-label="꿈끼리AI 설치"><style>' + css + '</style><div class="b"><h2>꿈끼리AI 앱으로 설치하기</h2>' + body + '</div></div>');
+    var m = el('<div id="kk-ins" role="dialog" aria-modal="true" aria-label="커넥트드림 설치"><style>' + css + '</style><div class="b"><h2>커넥트드림 앱으로 설치하기</h2>' + body + '</div></div>');
     document.body.appendChild(m);
     m.addEventListener('click', function (e) { if (e.target === m) close(); });
     document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } });
