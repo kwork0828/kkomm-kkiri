@@ -135,8 +135,12 @@ body.am .am-kit .soon{background:var(--k-lime2);color:var(--k-green);border-radi
 .site-footer strong{font-size:19px;color:#fff}
 .site-footer .footer-inner p{margin-top:6px;font-size:15px;line-height:1.6;color:var(--k-on-dark)}
 .ft-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 20px}
-.site-footer .ft-links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin:0;font-size:15px;font-weight:600;text-decoration:none}
-.site-footer .ft-links a:hover{text-decoration:underline}
+.site-footer .ft-links a,.site-footer .ft-links button{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin:0;padding:0;border:0;background:none;font-family:inherit;font-size:15px;font-weight:600;color:#fff;text-decoration:none;cursor:pointer}
+.site-footer .ft-links a:hover,.site-footer .ft-links button:hover{text-decoration:underline}
+/* 앱 설치 버튼: 앱으로 실행 중이면(standalone) 숨긴다 */
+.kk-install svg{flex:none}
+html.kk-standalone [data-kk-install]{display:none!important}
+@media(display-mode:standalone){[data-kk-install]{display:none!important}}
 .site-footer .seller-info{padding-bottom:36px;font-size:var(--fs-cap);line-height:1.75;color:#a9b8b0}
 @media(max-width:760px){.site-footer .footer-inner{flex-direction:column;gap:12px}.ft-links{justify-content:flex-start}.kk-home .site-footer{padding-bottom:64px}}
 
