@@ -17,7 +17,7 @@
   } catch {}
 
   const key = (t, n) => (t === 'paid' ? 'haru' : t) + '-' + n;
-  const url = (t, n) => 'lesson.html?' + (t === 'paid' ? 'track=paid&' : '') + 'day=' + n;
+  const url = (t, n) => '/lesson?' + (t === 'paid' ? 'track=paid&' : '') + 'day=' + n;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const freeCount = () => data.free.filter(x => state.done[key('free', x.day)]).length;
   const dayOf = n => (n - 1) % 6 + 1;                                  // 그 주의 몇째 장인지. 여섯째 장은 주간 작품
@@ -61,8 +61,8 @@
   function room() {
     const n = freeCount(), next = data.free.find(x => !state.done[key('free', x.day)]);
     const last = state.last, lt = last && { free: 'free', haru: 'paid' }[last.track], recent = lt && data[lt].find(x => x.day === last.day);
-    $('room').innerHTML = '<div class="room-grid"><section class="academy-card"><span class="tag">무료 · 30일 챌린지</span><h2>' + n + ' / 30일 완료</h2><progress max="30" value="' + n + '" aria-label="무료 과정 진도"></progress><a class="btn dark" href="' + (next ? url('free', next.day) : 'free-course.html') + '">' + (next ? 'DAY ' + next.day + ' ' + (n ? '이어서 하기' : '시작하기') : '강의 다시 보기') + ' →</a></section>'
-      + '<section class="academy-card"><span class="tag">최근 본 강의</span><h2>' + esc(recent?.title || '아직 본 강의가 없어요') + '</h2><a class="text-link" href="' + (recent ? url(lt, last.day) : 'free-course.html') + '">' + (recent ? '최근 강의 열기' : '무료 강의 둘러보기') + ' →</a></section></div>';
+    $('room').innerHTML = '<div class="room-grid"><section class="academy-card"><span class="tag">무료 · 30일 챌린지</span><h2>' + n + ' / 30일 완료</h2><progress max="30" value="' + n + '" aria-label="무료 과정 진도"></progress><a class="btn dark" href="' + (next ? url('free', next.day) : '/free-course') + '">' + (next ? 'DAY ' + next.day + ' ' + (n ? '이어서 하기' : '시작하기') : '강의 다시 보기') + ' →</a></section>'
+      + '<section class="academy-card"><span class="tag">최근 본 강의</span><h2>' + esc(recent?.title || '아직 본 강의가 없어요') + '</h2><a class="text-link" href="' + (recent ? url(lt, last.day) : '/free-course') + '">' + (recent ? '최근 강의 열기' : '무료 강의 둘러보기') + ' →</a></section></div>';
   }
 
   /* 강의 상세 */
@@ -74,7 +74,7 @@
   }
   function lesson() {
     const q = new URLSearchParams(location.search), t = q.get('track') === 'paid' ? 'paid' : 'free', n = Number(q.get('day') || 1);
-    const x = data[t].find(x => x.day === n), list = t + '-course.html', open = isOpen(t, n), cp = data.checkpoints?.[key(t, n)];
+    const x = data[t].find(x => x.day === n), list = '/' + t + '-course', open = isOpen(t, n), cp = data.checkpoints?.[key(t, n)];
     if (!x) { $('lesson').innerHTML = '<div class="academy-card">해당 강의가 없습니다. <a href="' + list + '">강의 목록으로</a></div>'; return; }
     $('page-title').textContent = x.title; document.title = x.title + ' | 커넥트드림';
     if (t === 'paid') { // 유료는 머리글에 과정 이름과 오늘의 질문을 보여 준다
@@ -83,13 +83,13 @@
     }
     if (open) { state.last = { track: t === 'paid' ? 'haru' : 'free', day: n }; save(); }
     const tag = t === 'free' ? '무료 · DAY ' + n : '유료 · ' + x.week + '주 ' + dayOf(n) + '일차 · ' + (open ? '무료 미리보기' : '커리큘럼');
-    const locked = '<p>이 장의 글과 그림, 실습은 수강생에게 열립니다. 어떤 과정인지 먼저 보고 싶다면 <a href="haru/">첫 장을 무료로 해 보세요</a>. 신청은 <a href="paid-course.html#plans">유료 과정 안내</a>에서 할 수 있습니다.</p><p>이미 수강 중이면 바로 열립니다.</p><a class="btn dark" href="classroom.html?to=' + x.week + '-' + dayOf(n) + '">내 강의에서 이 장 열기 →</a>';
+    const locked = '<p>이 장의 글과 그림, 실습은 수강생에게 열립니다. 어떤 과정인지 먼저 보고 싶다면 <a href="haru/">첫 장을 무료로 해 보세요</a>. 신청은 <a href="/paid-course#plans">유료 과정 안내</a>에서 할 수 있습니다.</p><p>이미 수강 중이면 바로 열립니다.</p><a class="btn dark" href="/classroom?to=' + x.week + '-' + dayOf(n) + '">내 강의에서 이 장 열기 →</a>';
     const mission = '<h2>실습 미션</h2><p>' + esc(x.task) + '</p><h2>완료 체크</h2><p>' + esc(x.check) + '</p><p>가상 자료나 사용이 승인된 자료로 실습하세요.</p><button id="mark" class="btn dark" type="button"></button><p id="mark-status" role="status"></p>';
     const more = t === 'paid' && open ? '<section class="academy-card"><h2>이 장을 교재 그대로 해 보기</h2><p>눌러 보는 그림이 든 읽을거리, 확인 문제 세 개, 내 설명에 빨간 색연필로 답해 주는 AI 코치 검사까지 체험판에서 끝까지 해 볼 수 있습니다.</p><a class="btn dark" href="haru/">교재 체험판 열기 →</a></section>' : '';
-    $('lesson').innerHTML = '<div class="lesson-nav"><a href="' + list + '">← 강의 목록</a><a href="classroom.html">내 강의 →</a></div>'
+    $('lesson').innerHTML = '<div class="lesson-nav"><a href="' + list + '">← 강의 목록</a><a href="/classroom">내 강의 →</a></div>'
       + '<article class="academy-card lesson-detail"><span class="tag">' + tag + '</span><h2>오늘의 목표</h2><p>' + esc(x.goal) + '</p><h2>만들 결과물</h2><p>' + esc(x.result) + '</p>' + (open ? mission : locked) + '</article>'
       + (cp ? '<section class="academy-card"><h2>프로젝트 확인점</h2><p>' + esc(cp) + '</p></section>' : '') + (t === 'free' ? video(t, n) : more)
-      + '<div class="lesson-nav">' + (n > 1 ? '<a href="' + url(t, n - 1) + '">← 이전 강의</a>' : '<span></span>') + (n < data[t].length ? '<a href="' + url(t, n + 1) + '">다음 강의 →</a>' : '<a href="classroom.html">내 강의 →</a>') + '</div>';
+      + '<div class="lesson-nav">' + (n > 1 ? '<a href="' + url(t, n - 1) + '">← 이전 강의</a>' : '<span></span>') + (n < data[t].length ? '<a href="' + url(t, n + 1) + '">다음 강의 →</a>' : '<a href="/classroom">내 강의 →</a>') + '</div>';
     if (!open) return;
     const b = $('mark'), k = key(t, n), update = () => { const done = Boolean(state.done[k]); b.textContent = done ? '완료 취소' : '완료로 표시'; b.setAttribute('aria-pressed', String(done)); };
     update();

@@ -1,9 +1,9 @@
-/* login-page.js · 로그인 화면(login.html): 로그인, 회원가입, 아이디 찾기, 비밀번호 찾기, 새 비밀번호 정하기
+/* login-page.js · 로그인 화면(/login): 로그인, 회원가입, 아이디 찾기, 비밀번호 찾기, 새 비밀번호 정하기
    누가 회원인지는 교실 서버가 안다. 여기서는 적은 것을 보내고(member.js) 답을 보여 주기만 한다 */
 (() => {
   'use strict';
   const M = window.Member, F = window.MemberForm, { $, esc, busy, wrong, button } = F, q = new URLSearchParams(location.search), err = $('#notice'), wait = $('#wait');
-  const safe = s => /^(classroom|apply)\.html(\?(to=\d{1,2}-\d|go=(?:1|ax)|plan=(basic|standard)))?$/.test(s || '') ? s : 'classroom.html'; let next = safe(q.get('next'));
+  const safe = s => { const m = (s || '').match(/^\/?(classroom|apply)(?:\.html)?(\?(?:to=\d{1,2}-\d|go=(?:1|ax)|plan=(basic|standard)))?$/); return m ? '/' + m[1] + (m[2] || '') : '/classroom'; }; let next = safe(q.get('next'));
   const VIEW = {
     in: ['로그인', '신청한 강의는 "내 강의"에서 이어서 볼 수 있습니다.'],
     join: ['회원가입', '가입하면 유료 과정을 신청하고, 휴대폰과 컴퓨터에서 이어서 공부할 수 있습니다.'],
