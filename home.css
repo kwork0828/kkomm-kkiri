@@ -142,3 +142,23 @@
   .in-grid{grid-template-columns:1.2fr 1fr;gap:var(--gap)}.in-side{grid-row:span 2;gap:var(--gap)}
   .in-tl li{display:grid;grid-template-columns:140px 1fr;gap:16px}
 }
+
+/* 무지개 4인 캐릭터(2026-12-26): 살짝 둥실·까딱임 + 마우스를 올리면 반짝 올라옴 */
+.h-ill{transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s ease}
+@media (prefers-reduced-motion: no-preference){
+  .h-ill.cc-pig{animation:cast-sway 5.2s ease-in-out infinite;transform-origin:50% 88%}
+  .h-ill.cc-owl{animation:cast-float 5.6s ease-in-out infinite}
+  .h-ill.cc-eagle{animation:cast-float 4.8s ease-in-out infinite;transform-origin:50% 70%}
+  .h-ill.cc-elephant{animation:cast-float 6.4s ease-in-out infinite}
+  .h-ill.cc-d1{animation-delay:-.6s}
+  .h-ill.cc-d2{animation-delay:-1.8s}
+  .h-ill.cc-d3{animation-delay:-3s}
+  .h-ill.cc-d4{animation-delay:-4.2s}
+  .h-svc:hover .h-ill,.h-card:hover .h-ill,.h-steps li:hover .h-ill{transform:translateY(-4px) scale(1.06);filter:brightness(1.04) saturate(1.08)}
+  @keyframes cast-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+  @keyframes cast-sway{0%,100%{rotate:-2.4deg;translate:0 0}50%{rotate:2.4deg;translate:0 -2px}}
+}
+@media (prefers-reduced-motion: reduce){
+  .h-ill{animation:none;transition:none}
+  .h-svc:hover .h-ill,.h-card:hover .h-ill,.h-steps li:hover .h-ill{transform:none;filter:none}
+}
