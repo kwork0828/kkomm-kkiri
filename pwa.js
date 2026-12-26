@@ -68,7 +68,7 @@
         '<h2 id="kk-ins-t">앱처럼 설치하려면 브라우저로 열어요</h2>' +
         '<p>카카오톡·인스타그램 안에서는 홈 화면에 추가가 안 돼요. ' + (ios ? 'Safari' : 'Chrome') + '에서 이 주소를 열어 주세요.</p>' +
         (android ? '<div class="r"><button type="button" class="p" id="kk-ext">Chrome으로 열기</button></div>'
-                 : '<ol><li>오른쪽 위 <b>⋯</b> → <b>' + (ios ? 'Safari' : 'Chrome') + '으로 열기</b></li><li>화면 아래 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b></li></ol>') +
+                 : '<ol><li>오른쪽 위 <b>더보기 메뉴</b> → <b>' + (ios ? 'Safari' : 'Chrome') + '으로 열기</b></li><li>화면 아래 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b></li></ol>') +
         '<div class="r"><button type="button" class="s" id="kk-copy">주소 복사</button><button type="button" class="s" id="kk-x">닫기</button></div>';
     }
     if (ios) {
@@ -87,7 +87,7 @@
     return '<p class="k">설치 안내</p>' +
       '<h2 id="kk-ins-t">커넥트드림을 앱으로 설치</h2>' +
       '<p>' + (android ? '휴대폰 홈 화면' : '바탕화면과 시작 메뉴') + '에 아이콘이 생기고, 주소창 없이 앱처럼 바로 열 수 있어요.</p>' +
-      '<ol><li>브라우저 오른쪽 위 <b>메뉴(⋮)</b> 누르기</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b> 누르기</li></ol>' +
+      '<ol><li>브라우저 오른쪽 위 <b>메뉴(<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-2px"><circle cx="12" cy="5" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="12" cy="19" r="2.3"/></svg>)</b> 누르기</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b> 누르기</li></ol>' +
       (android ? '' : '<p style="font-size:13px">주소창 오른쪽에 보이는 설치 아이콘을 눌러도 돼요.</p>') +
       '<div class="r"><button type="button" class="p" id="kk-x">확인</button></div>';
   }
