@@ -38,9 +38,9 @@ for (const [file, cfg] of Object.entries(pages)) {
   if (!has(/property="og:title"/)) t.push(`<meta property="og:title" content="${esc(title)}">`);
   if (!has(/property="og:description"/)) t.push(`<meta property="og:description" content="${esc(desc)}">`);
   t.push('<meta property="og:site_name" content="커넥트드림"><meta property="og:locale" content="ko_KR">');
-  t.push(`<meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`);
-  t.push(`<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}/og.png">`);
-  if (!has(/rel="icon"/)) t.push('<link rel="icon" href="/icons/favicon-96.png" type="image/png">');
+  t.push(`<meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/og.png?v=20261229"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`);
+  t.push(`<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}/og.png?v=20261229">`);
+  if (!has(/rel="icon"/)) t.push('<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icons/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="icon" href="/icons/favicon-96.png" sizes="96x96" type="image/png">');
   t.push('<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="application-name" content="커넥트드림">');
   if (file === 'index.html') t.push(`<script type="application/ld+json">${JSON.stringify(ld)}</script>`);
   t.push('<script src="/pwa.js" defer></script>');
