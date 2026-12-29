@@ -30,4 +30,4 @@
 - 수정 후 PC(1366px)와 모바일(390px, 320px)에서 가로 넘침이 없는지 확인합니다.
 - 커밋 메시지는 한국어로 무엇을 바꿨는지 한 줄. `main`에 push하면 연결된 호스팅이 자동 배포되므로, 큰 변경은 브랜치에서 미리보기 후 병합합니다.
 - 운영 상세는 `docs/operations.md`를 따릅니다.
-- 로고는 `img/connectdream-logo.png`(머리글)과 `img/connectdream-logo-square.png`(SNS 프로필, 검색용)입니다. 탭과 앱 아이콘은 로고의 C와 D만 쓴 `icons/`의 그림입니다. 링크 모음 페이지와 공유 그림에는 로고를 넣지 않습니다(2026-12-25 사용자 요청).
+- 로고는 2026-12-29 확정한 버건디(`#6E1423`) v2 로고입니다. 머리글은 `img/connectdream-logo.png`, SNS 프로필·검색용은 `img/connectdream-logo-square.png`, 공유 그림은 `og.png`(1200×630, 흰 바탕 가운데 로고)입니다. 탭과 앱 아이콘은 로고의 비상구와 C·D 심볼만 쓴 `icons/`의 그림이고 루트 `favicon.ico`도 있습니다. 링크 모음 페이지 본문의 새싹 표시(`dream-mark.svg`)는 2026-12-25 사용자 요청에 따라 그대로 둡니다.
