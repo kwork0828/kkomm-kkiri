@@ -50,7 +50,7 @@
     { no: 1, title: '수업에서 함께 한 실습', meta: '지침 · 프롬프트 · 음성 · 양식 · 메일 · 출처 · 리서치', days: [1, 2, 3, 4, 5, 6, 7] },
     { no: 2, title: '심화 실습', meta: 'PPT · 엑셀 · 회의록 · 자동화', days: [8], soon: ['엑셀 데이터 한눈에 보기', '회의록 한 장 요약', '주간보고 자동으로 쓰기'] },
   ];
-  const THUMB = ['#DDF2E6', '#FCEBD5', '#E3ECFA', '#F6E1EA', '#FFF3C9', '#E2F3F1', '#EDE5F7', '#E8EEE9'];
+  const THUMB = ['#f6eaec', '#f6f4f4', '#edd6da', '#efecec', '#faf4f5', '#e4dfe0', '#f6eaec', '#f6f4f4'];
   function renderDays() {
     const done = doneDays();
     const total = DAYS.length;

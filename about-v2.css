@@ -1,29 +1,29 @@
 /* 커넥트드림 소개(about) v2 — 모바일 우선: 한 화면 1카드, 큰 글씨, 넉넉한 여백, 누르기 쉬운 버튼 */
 /* 색·글자·버튼 값은 kk-theme.css 토큰을 그대로 쓴다 */
-.cd{--cd-ink:var(--k-ink);--cd-sub:var(--k-sub);--cd-green:var(--k-green);--cd-lime:var(--k-lime);--cd-bg:var(--k-bg);--cd-line:var(--k-line);background:#fff}
+.cd{--cd-ink:var(--k-ink);--cd-sub:var(--k-sub);--cd-green:var(--k-brand);--cd-lime:var(--k-rose);--cd-bg:var(--k-bg);--cd-line:var(--k-line);background:#fff}
 .kk-about [id]{scroll-margin-top:60px}
 .cd-wrap{max-width:calc(1120px + var(--gutter)*2);margin:0 auto;padding:0 var(--gutter)}
-.cd h1,.cd h2,.cd h3{letter-spacing:-.04em;word-break:keep-all;margin:0}
+.cd h1,.cd h2,.cd h3{letter-spacing:-.03em;word-break:keep-all;margin:0}
 .cd p{word-break:keep-all}
 
 /* 1. 첫 화면 */
 .cd-hero{padding:clamp(36px,7vw,96px) 0 clamp(36px,5vw,72px);background:linear-gradient(180deg,#fff 0%,var(--cd-bg) 100%)}
-.cd-hero h1{margin-top:18px;font-size:var(--fs-h1);letter-spacing:-.05em;line-height:1.14;font-weight:900;color:var(--cd-ink)}
+.cd-hero h1{margin-top:18px;font-size:var(--fs-h1);letter-spacing:-.03em;line-height:1.14;font-weight:700;color:var(--cd-ink)}
 .cd-hero h1 em{font-style:normal;color:var(--cd-green)}
 .cd-lead{margin-top:18px;max-width:600px;font-size:var(--fs-lead);line-height:1.65;color:var(--cd-sub)}
 .cd-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .cd-me{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:20px;border-top:1px solid var(--cd-line)}
-.cd-me img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#dfe6dd}
+.cd-me img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#e8e2e2}
 .cd-me b{display:block;font-size:18px}
 .cd-me span{font-size:15px;color:var(--cd-sub)}
 
 /* 2. 하는 일 카드 */
 .cd-cards{padding:var(--sec) 0;background:var(--cd-bg)}
-.cd .cd-sec-title{font-size:var(--fs-h2);font-weight:900;line-height:1.22;margin-bottom:22px}
+.cd .cd-sec-title{font-size:var(--fs-h2);font-weight:700;line-height:1.22;margin-bottom:22px}
 .cd-card-list{display:grid;gap:var(--gap);grid-template-columns:repeat(3,1fr)}
 .cd-card{display:flex;flex-direction:column;gap:14px;background:#fff;border:1px solid var(--cd-line);border-radius:var(--k-r);padding:28px 24px}
-.cd-num{font-size:15px;font-weight:900;color:var(--cd-green)}
-.cd-card h3{font-size:clamp(25px,2.6vw,30px);font-weight:900;line-height:1.25}
+.cd-num{font-size:15px;font-weight:700;color:var(--cd-green)}
+.cd-card h3{font-size:clamp(25px,2.6vw,30px);font-weight:700;line-height:1.25}
 .cd-card p{font-size:17px;line-height:1.7;color:var(--cd-sub)}
 .cd-tag{margin-top:auto;font-size:14px;font-weight:700;color:var(--cd-green)}
 
@@ -31,27 +31,27 @@
 .cd-facts{padding:48px 0;background:var(--k-deep);color:#fff}
 .cd-fact-list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0;padding:0;list-style:none}
 .cd-fact-list li{display:flex;flex-direction:column;gap:6px}
-.cd-fact-list b{font-size:clamp(34px,5vw,52px);font-weight:900;color:var(--cd-lime);letter-spacing:-.04em}
-.cd-fact-list span{font-size:16px;color:#cfd8d2}
+.cd-fact-list b{font-size:clamp(34px,5vw,52px);font-weight:700;color:var(--cd-lime);letter-spacing:-.03em}
+.cd-fact-list span{font-size:16px;color:#dad4d4}
 
 /* 4. 원칙 */
 .cd-way{padding:var(--sec) 0}
 .cd-way ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .cd-way li{display:flex;gap:16px;align-items:flex-start;padding:22px 20px;border-radius:var(--k-r);background:var(--cd-bg)}
-.cd-way li b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--cd-ink);color:#fff;display:grid;place-items:center;font-size:15px}
-.cd-way h3{font-size:20px;font-weight:900;margin-bottom:6px}
+.cd-way li b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--k-brand);color:#fff;display:grid;place-items:center;font-size:15px}
+.cd-way h3{font-size:20px;font-weight:700;margin-bottom:6px}
 .cd-way p{font-size:16px;line-height:1.65;color:var(--cd-sub)}
 
 /* 5. 브랜드 */
 .cd-brand{padding:0 0 var(--sec)}
-.cd-brand-box{border-radius:var(--k-r);background:var(--k-lime2);padding:28px 24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.cd-brand-box{border-radius:var(--k-r);background:var(--k-tint);padding:28px 24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 .cd-brand-box p{font-size:18px;line-height:1.6;max-width:620px}
 .cd-brand-box .cd-btns{margin-top:0}
 
 /* 6. 문의 */
-.cd-contact{padding:var(--sec) 0;background:var(--cd-ink);color:#fff}
-.cd-contact h2{font-size:var(--fs-h2);font-weight:900;line-height:1.22}
-.cd-contact p{margin-top:14px;font-size:17px;line-height:1.65;color:#cfd8d2}
+.cd-contact{padding:var(--sec) 0;background:var(--k-brand);color:#fff}
+.cd-contact h2{font-size:var(--fs-h2);font-weight:700;line-height:1.22}
+.cd-contact p{margin-top:14px;font-size:17px;line-height:1.65;color:#dad4d4}
 .cd-contact .cd-btns{display:grid;margin-top:26px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px}
 
 /* 모바일: 카드 한 장씩 세로로, 버튼은 화면 폭에 꽉 차게 */
@@ -62,7 +62,7 @@
   .cd-card-list{grid-template-columns:1fr}
   .cd-fact-list{grid-template-columns:1fr;gap:0}
   .cd-fact-list li{flex-direction:row;align-items:baseline;gap:16px;padding:14px 0}
-  .cd-fact-list li+li{border-top:1px solid #2a3d36}
+  .cd-fact-list li+li{border-top:1px solid #443335}
   .cd-fact-list b{flex:none;min-width:104px}
   .cd-contact .cd-btns{grid-template-columns:1fr}
 }
