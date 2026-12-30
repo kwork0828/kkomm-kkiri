@@ -4,7 +4,7 @@
 
 ## 브랜드와 사람
 - 이름: **커넥트드림**(ConnectDream) 하나만 씁니다. 사업자 상호도 같습니다. 슬로건: "AI로 꿈을 잇고 함께 이루는 사람들, 커넥트드림입니다."
-- 옛 이름 "꿈끼리AI"는 2026-12-25에 화면, 메일 제목, 검색용 정보, 공유 이미지, PDF에서 모두 뺐습니다. 새로 쓰지 않습니다. 다른 저장소나 도구에서 만든 파일(`haru/`, `ax/`, `ax-course.html`)을 넣은 뒤에는 `git grep -n 꿈끼리 -- "*.html" "*.js" "*.txt" "*.webmanifest"`로 다시 들어오지 않았는지 봅니다. `haru.kkoomkiri.com`(교실 주소), `kkoomkiri.com`(다른 사이트)은 실제 주소라 그대로 둡니다. 인스타그램과 스레드는 @connectdream.kr입니다(2026-12-25).
+- 옛 이름 "꿈끼리AI"는 2026-12-25에 화면, 메일 제목, 검색용 정보, 공유 이미지, PDF에서 모두 뺐습니다. 새로 쓰지 않습니다. 다른 저장소나 도구에서 만든 파일(`haru/`, `ax/`, `ax-course.html`)을 넣은 뒤에는 `git grep -n 꿈끼리 -- "*.html" "*.js" "*.txt" "*.webmanifest"`로 다시 들어오지 않았는지 봅니다. `haru.kkoomkiri.com`(교실 주소), `kkoomkiri.com`(다른 사이트)은 실제 주소라 그대로 둡니다. 인스타그램은 @connectdream.kr(2026-12-25), 스레드는 @connectdream_ai입니다(2026-12-30).
 - 강사: 황준식 · 한국미래교육연구소 대표 · AI 교육·업무자동화. 연락: 010-7926-3160, lovesj1978@naver.com, 링크 모음 https://connectdream.kr/links, 유튜브 @connectdream
 - 응답·문구는 한국어, 쉬운 존댓말. 경력·자격은 홈 하단 `#about`에 실제 제공 자료 그대로만 쓰고 지어내지 않습니다.
 
