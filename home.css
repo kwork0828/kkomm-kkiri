@@ -61,6 +61,14 @@
 .h-book .h-cta{margin-top:20px}
 .h-book-txt .h-book-note{margin-top:18px;font-size:var(--fs-cap);line-height:1.65}
 
+.h-vs{margin-top:clamp(36px,5vw,64px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--k-line)}
+.h-vs h3{font-size:var(--fs-h3);font-weight:900;letter-spacing:-.04em;line-height:1.3}
+.h-vs-lead{margin:8px 0 20px;font-size:var(--fs-body);line-height:1.7;color:var(--k-sub)}
+.h-vs-grid{display:grid;gap:var(--gap)}
+.h-vs-grid>div{padding:24px;border:1px solid var(--k-line);border-radius:var(--k-r)}.h-vs-grid>.hot{border:2px solid var(--k-green)}
+.h-vs-grid b{display:block;font-size:17px}.h-vs-grid strong{display:block;margin-top:4px;font-size:27px;font-weight:900;letter-spacing:-.04em}
+.h-vs-grid ul{margin:12px 0 0;padding-left:18px;font-size:16px;line-height:1.7;color:var(--k-sub)}
+
 /* 납품 사례 */
 .h-dark .case-count{color:var(--k-on-dark)}.h-dark .small{color:#a9b8b0}
 .h-dark .case-card{padding:24px;border-color:#2a3d36;border-radius:var(--k-r);background:#172b25;color:#e6ece8}
@@ -134,7 +142,7 @@
 /* 태블릿·PC */
 @media(min-width:761px){
   .kk-home [id]{scroll-margin-top:96px}
-  .h-two{grid-template-columns:1fr 1fr}
+  .h-two,.h-vs-grid{grid-template-columns:1fr 1fr}
   .h-book{grid-template-columns:280px 1fr;gap:clamp(32px,5vw,72px);align-items:center}.h-book>img{width:100%}
   .h-svc .h-ill{right:28px;top:28px;width:130px;height:112px}
   .h-svc h3{margin-top:clamp(40px,6vw,84px)}
